@@ -1,0 +1,429 @@
+{
+ "dane": {
+  "bloki": 140,
+  "od_bloku": 974318,
+  "do_bloku": 974457,
+  "od_czasu": 1793664085,
+  "do_czasu": 1793749986,
+  "transakcje": 619285,
+  "adresy_unikalne": 676487,
+  "wiersze_wejsc_wyjsc": 2555614,
+  "wolumen_wyjsc_btc": 1197139.73316761
+ },
+ "graf": {
+  "wezly_dwudzielny": 1295772,
+  "krawedzie_dwudzielny": 1981809,
+  "krawedzie_projekcja": 5291345,
+  "stosunek": 2.6699570947553473,
+  "tx_wiele_na_wiele": 24346,
+  "tx_wiele_na_wiele_proc": 3.9313078792478424,
+  "wolumen_wiele_na_wiele_proc": 9.75289424126174,
+  "max_krawedzi_jednej_tx_projekcja": 86716,
+  "jej_krawedzi_dwudzielny": 592
+ },
+ "coinjoin": {
+  "tx_oznaczone": 666,
+  "proc_tx": 0.10754337663595921,
+  "whirlpool_5x5": 0
+ },
+ "klastry": {
+  "adresy": 676487,
+  "klastry_wszystkie": 418710,
+  "klastry_min2": 26417,
+  "adresy_w_klastrach_min2": 284194,
+  "najwiekszy": 12584,
+  "top10": [
+   12584,
+   8640,
+   8037,
+   7426,
+   7100,
+   5424,
+   5291,
+   3805,
+   3390,
+   3229
+  ],
+  "redukcja_proc": 38.10524075111569
+ },
+ "ziarna_oficjalne": {
+  "adresy": 510,
+  "gieldy": [
+   "'796'",
+   "banxio",
+   "binance",
+   "bitbargain",
+   "bitbay",
+   "bitcoinde",
+   "bitcoinvietnam",
+   "bitcurex",
+   "bitfinex",
+   "bitkonan",
+   "bitmain",
+   "bitpanda",
+   "bitso",
+   "bitstamp",
+   "bittrex",
+   "bitvc",
+   "bitx",
+   "bitzlato",
+   "bleutrade",
+   "blocktrades",
+   "btc38",
+   "btcc",
+   "btce",
+   "btcmarkets",
+   "btctrade",
+   "bter",
+   "btradeaustralia",
+   "bx",
+   "bybit",
+   "campbx",
+   "cavirtex",
+   "ccedk",
+   "ccex",
+   "cex",
+   "chbtc",
+   "clevercoin",
+   "coinarch",
+   "coinbroker",
+   "coincafe",
+   "coincheck",
+   "coinchimp",
+   "coingi",
+   "coinhako",
+   "coinmate",
+   "coinmotion",
+   "coinomat",
+   "coinse",
+   "coinspot",
+   "cryptocom",
+   "cryptonit",
+   "cryptsy",
+   "cubits",
+   "deribit",
+   "empoex",
+   "exchangecredit",
+   "exchanging",
+   "exmo",
+   "foxbit",
+   "fybsg",
+   "gatecoin",
+   "happycoins",
+   "hashnest",
+   "hitbtc",
+   "huobi",
+   "igot",
+   "indacoin",
+   "korbit",
+   "kraken",
+   "kucoin",
+   "lakebtc",
+   "litebit",
+   "localbitcoins",
+   "luno",
+   "maicoin",
+   "matbea",
+   "mercadobitcoin",
+   "mexbt",
+   "okcoin",
+   "okx",
+   "orderbook",
+   "paxful",
+   "poloniex",
+   "quadrigacx",
+   "simplecoin",
+   "spectrocoin",
+   "swissborg",
+   "therocktrading",
+   "usecryptos",
+   "vaultorocom",
+   "vircurex",
+   "virwox",
+   "xapo",
+   "yobit",
+   "zyado"
+  ]
+ },
+ "ziarna_we": {
+  "sprawdzone_top": 10000,
+  "z_etykieta_gieldy": 44
+ },
+ "ziarna_aktywne_dnia": {
+  "oficjalne": 6,
+  "we": 44
+ },
+ "konflikty": [],
+ "depozyty": {
+  "gorace_portfele": 13,
+  "klastry_depozytowe_dodane": 221,
+  "adresy_dodane": 458
+ },
+ "gieldy": [
+  {
+   "ex": "bybit",
+   "ziarna_aktywne": 1,
+   "adresy_po_klastrach": 5424,
+   "adresy_po_depozytach": 5448,
+   "inflow": 1031.46351212,
+   "outflow": 1053.8198679,
+   "netflow": -22.356355780000058
+  },
+  {
+   "ex": "kraken",
+   "ziarna_aktywne": 25,
+   "adresy_po_klastrach": 2098,
+   "adresy_po_depozytach": 2376,
+   "inflow": 2998.09456812,
+   "outflow": 2994.23360961,
+   "netflow": 3.8609585100002732
+  },
+  {
+   "ex": "huobi",
+   "ziarna_aktywne": 14,
+   "adresy_po_klastrach": 207,
+   "adresy_po_depozytach": 211,
+   "inflow": 70.66740167,
+   "outflow": 64.99464232,
+   "netflow": 5.672759350000007
+  },
+  {
+   "ex": "coinspot",
+   "ziarna_aktywne": 1,
+   "adresy_po_klastrach": 204,
+   "adresy_po_depozytach": 204,
+   "inflow": 13.79099651,
+   "outflow": 14.01984571,
+   "netflow": -0.22884920000000086
+  },
+  {
+   "ex": "cryptocom",
+   "ziarna_aktywne": 1,
+   "adresy_po_klastrach": 1,
+   "adresy_po_depozytach": 153,
+   "inflow": 1141.5403636,
+   "outflow": 738.56945,
+   "netflow": 402.97091360000013
+  },
+  {
+   "ex": "poloniex",
+   "ziarna_aktywne": 4,
+   "adresy_po_klastrach": 60,
+   "adresy_po_depozytach": 60,
+   "inflow": 10.2109454,
+   "outflow": 12.04976094,
+   "netflow": -1.8388155400000006
+  },
+  {
+   "ex": "bitfinex",
+   "ziarna_aktywne": 3,
+   "adresy_po_klastrach": 55,
+   "adresy_po_depozytach": 55,
+   "inflow": 438.53158492,
+   "outflow": 31.18946585,
+   "netflow": 407.34211907
+  },
+  {
+   "ex": "okx",
+   "ziarna_aktywne": 1,
+   "adresy_po_klastrach": 1,
+   "adresy_po_depozytach": 1,
+   "inflow": 1.092e-05,
+   "outflow": 0.0,
+   "netflow": 1.092e-05
+  }
+ ],
+ "suma_przeplywow_bez_depozytow": {
+  "inflow": 5705.778249569999,
+  "outflow": 4908.87649307,
+  "netflow": 796.9017565000001
+ },
+ "suma_przeplywow_z_depozytami": {
+  "inflow": 5704.2993832600005,
+  "outflow": 4908.87664233,
+  "netflow": 795.4227409300005
+ },
+ "spojnosc_we": [
+  {
+   "ex": "bybit",
+   "sprawdzone_w_WE": 502,
+   "w_jednym_portfelu_WE_proc": 99.800796812749,
+   "portfeli_WE": 2
+  },
+  {
+   "ex": "kraken",
+   "sprawdzone_w_WE": 392,
+   "w_jednym_portfelu_WE_proc": 86.73469387755102,
+   "portfeli_WE": 48
+  },
+  {
+   "ex": "huobi",
+   "sprawdzone_w_WE": 211,
+   "w_jednym_portfelu_WE_proc": 98.10426540284361,
+   "portfeli_WE": 5
+  },
+  {
+   "ex": "coinspot",
+   "sprawdzone_w_WE": 204,
+   "w_jednym_portfelu_WE_proc": 100.0,
+   "portfeli_WE": 1
+  },
+  {
+   "ex": "cryptocom",
+   "sprawdzone_w_WE": 153,
+   "w_jednym_portfelu_WE_proc": 97.38562091503267,
+   "portfeli_WE": 4
+  },
+  {
+   "ex": "poloniex",
+   "sprawdzone_w_WE": 60,
+   "w_jednym_portfelu_WE_proc": 100.0,
+   "portfeli_WE": 1
+  },
+  {
+   "ex": "bitfinex",
+   "sprawdzone_w_WE": 53,
+   "w_jednym_portfelu_WE_proc": 100.0,
+   "portfeli_WE": 1
+  }
+ ],
+ "precyzja": {
+  "bitfinex": {
+   "bez_nazwy": 52,
+   "ta_sama": 0
+  },
+  "bybit": {
+   "bez_nazwy": 300,
+   "ta_sama": 0
+  },
+  "coinspot": {
+   "bez_nazwy": 0,
+   "ta_sama": 203
+  },
+  "cryptocom": {
+   "bez_nazwy": 152,
+   "ta_sama": 0
+  },
+  "huobi": {
+   "bez_nazwy": 4,
+   "ta_sama": 193
+  },
+  "kraken": {
+   "bez_nazwy": 45,
+   "ta_sama": 255
+  },
+  "poloniex": {
+   "bez_nazwy": 0,
+   "ta_sama": 56
+  }
+ },
+ "precyzja_wg_zrodla": {
+  "depozyt": {
+   "bez_nazwy": 202,
+   "ta_sama": 0
+  },
+  "klaster": {
+   "bez_nazwy": 351,
+   "ta_sama": 707
+  }
+ },
+ "precyzja_ex_zrodlo": {
+  "bitfinex|klaster": {
+   "bez_nazwy": 52,
+   "ta_sama": 0
+  },
+  "bybit|depozyt": {
+   "bez_nazwy": 1,
+   "ta_sama": 0
+  },
+  "bybit|klaster": {
+   "bez_nazwy": 299,
+   "ta_sama": 0
+  },
+  "coinspot|klaster": {
+   "bez_nazwy": 0,
+   "ta_sama": 203
+  },
+  "cryptocom|depozyt": {
+   "bez_nazwy": 152,
+   "ta_sama": 0
+  },
+  "huobi|depozyt": {
+   "bez_nazwy": 4,
+   "ta_sama": 0
+  },
+  "huobi|klaster": {
+   "bez_nazwy": 0,
+   "ta_sama": 193
+  },
+  "kraken|depozyt": {
+   "bez_nazwy": 45,
+   "ta_sama": 0
+  },
+  "kraken|klaster": {
+   "bez_nazwy": 0,
+   "ta_sama": 255
+  },
+  "poloniex|klaster": {
+   "bez_nazwy": 0,
+   "ta_sama": 56
+  }
+ },
+ "depozyty_vs_we": {
+  "bybit": {
+   "depozyty": 24,
+   "w_WE": 24,
+   "w_portfelu_rdzenia": 0
+  },
+  "cryptocom": {
+   "depozyty": 152,
+   "w_WE": 152,
+   "w_portfelu_rdzenia": 0
+  },
+  "huobi": {
+   "depozyty": 4,
+   "w_WE": 4,
+   "w_portfelu_rdzenia": 0
+  },
+  "kraken": {
+   "depozyty": 278,
+   "w_WE": 278,
+   "w_portfelu_rdzenia": 0
+  }
+ },
+ "pokrycie": {
+  "probka": 20000,
+  "we_gielda": 100,
+  "my_ta_sama": 75,
+  "my_inna": 0,
+  "my_brak": 25,
+  "wg_gieldy": {
+   "kraken": {
+    "n": 67,
+    "zgodne": 65
+   },
+   "luno": {
+    "n": 14,
+    "zgodne": 0
+   },
+   "coinspot": {
+    "n": 9,
+    "zgodne": 6
+   },
+   "huobi": {
+    "n": 7,
+    "zgodne": 4
+   },
+   "poloniex": {
+    "n": 2,
+    "zgodne": 0
+   },
+   "coinmotion": {
+    "n": 1,
+    "zgodne": 0
+   }
+  },
+  "btc_we": 9.368360799999998,
+  "btc_zgodne": 8.92564972
+ }
+}
