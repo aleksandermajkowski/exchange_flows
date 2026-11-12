@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Przepływy giełdowe BTC — stan prac</title>
+<style>
+@page { size: A4; margin: 12mm 15mm 12mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; font-size: 10pt; line-height: 1.36; color: #1f2733; margin: 0; }
+h1 { font-size: 18pt; margin: 0 0 1mm; color: #15223B; }
+.sub { color: #5A6472; margin: 0 0 3mm; font-size: 10pt; }
+h2 { font-size: 12.5pt; color: #15223B; margin: 3.5mm 0 1.2mm; border-bottom: 1px solid #DAD6CB; padding-bottom: 1mm; }
+p { margin: 0 0 2mm; }
+ul, ol { margin: 0 0 2mm; padding-left: 6mm; }
+li { margin-bottom: 0.5mm; }
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; font-size: 9.6pt; }
+th, td { border: 1px solid #DAD6CB; padding: 0.8mm 2mm; text-align: left; vertical-align: top; }
+th { background: #F1EFE9; font-weight: 600; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.sum td { font-weight: 600; background: #FBF6EE; }
+.box { background: #F6F5F1; border-left: 3px solid #C4610F; padding: 2mm 3mm; margin: 2mm 0; }
+img { height: 62mm; width: auto; max-width: 100%; display: block; margin: 1mm auto; }
+.cap { font-size: 8.8pt; color: #5A6472; margin-bottom: 2mm; }
+.pb { break-before: page; }
+.small { font-size: 9pt; color: #5A6472; }
+</style>
+</head>
+<body>
+
+<h1>Przepływy giełdowe BTC — stan prac</h1>
+<p class="sub">Notatka na spotkanie, 12.11.2026 · prototyp na jednym dniu danych (3.11.2026)</p>
+
+<h2>1. Cel</h2>
+<p>Chcemy sami policzyć, ile bitcoinów wpływa na giełdy i z nich wypływa (inflow, outflow, netflow), bez kupowania gotowych danych. Najtrudniejsza część to rozpoznanie, które adresy należą do giełd.</p>
+
+<h2>2. Ustalenia z ostatniego spotkania</h2>
+<ul>
+<li>Zakup danych nie jest potrzebny.</li>
+<li>Są 3 publikacje o heurystykach rozpoznawania adresów giełd (dokładność 60–80%).</li>
+<li>Kolejne kroki: przeczytać publikacje → wykorzystać i pogłębić ich metodę → zastosować ją w pipelinie.</li>
+</ul>
+
+<h2>3. Co zrobiliśmy: cały pipeline na jednym dniu</h2>
+<table>
+<tr><th>Krok</th><th>Co robi</th><th>Wynik</th></tr>
+<tr><td>Dane</td><td>Pełna doba 3.11.2026 (140 bloków), publiczne API</td><td>619 285 transakcji, 676 487 adresów</td></tr>
+<tr><td>Graf dwudzielny</td><td>Węzły to adresy i transakcje (zamiast połączeń adres–adres)</td><td>1,98 mln krawędzi zamiast 5,29 mln (2,7× mniej)</td></tr>
+<tr><td>Filtr CoinJoin</td><td>Odrzuca transakcje mieszające, które sklejałyby obcych ludzi</td><td>666 transakcji (0,11%)</td></tr>
+<tr><td>Klastry wspólnych wejść</td><td>Adresy wydane w jednej transakcji = jeden właściciel</td><td>418 710 podmiotów (−38% względem liczby adresów)</td></tr>
+<tr><td>Ziarna</td><td>Znane adresy giełd aktywne tego dnia</td><td>50 (6 z list giełd, 44 z WalletExplorer)</td></tr>
+<tr><td>Rozlanie etykiet</td><td>Etykieta giełdy przechodzi na cały klaster i na adresy depozytowe</td><td>8 508 adresów 7 giełd (170× więcej niż ziaren), w tym 458 depozytowych</td></tr>
+<tr><td>Przepływy</td><td>Wpłaty i wypłaty każdej giełdy co godzinę</td><td>Tabela niżej i wykres na stronie 2</td></tr>
+</table>
+<p class="small">Całość liczy się w ok. 1 minutę na 4 rdzeniach; pobranie bloków trwało ok. 6 minut. Koszt: 0 zł.</p>
+
+<h2>4. Wyniki: przepływy z 3.11.2026 (BTC)</h2>
+<table>
+<tr><th>Giełda</th><th class="n">Wpłaty (inflow)</th><th class="n">Wypłaty (outflow)</th><th class="n">Netto (netflow)</th></tr>
+<tr><td>Kraken</td><td class="n">2 998</td><td class="n">2 994</td><td class="n">+4</td></tr>
+<tr><td>Crypto.com</td><td class="n">1 142</td><td class="n">739</td><td class="n">+403</td></tr>
+<tr><td>Bybit</td><td class="n">1 031</td><td class="n">1 054</td><td class="n">−22</td></tr>
+<tr><td>Bitfinex</td><td class="n">439</td><td class="n">31</td><td class="n">+407</td></tr>
+<tr><td>Huobi</td><td class="n">71</td><td class="n">65</td><td class="n">+6</td></tr>
+<tr><td>CoinSpot</td><td class="n">14</td><td class="n">14</td><td class="n">0</td></tr>
+<tr><td>Poloniex</td><td class="n">10</td><td class="n">12</td><td class="n">−2</td></tr>
+<tr class="sum"><td>Razem</td><td class="n">5 704</td><td class="n">4 909</td><td class="n">+795</td></tr>
+</table>
+<p class="small">Netflow dodatni = na giełdy wpłynęło więcej, niż z nich wypłynęło. Brakuje giełd bez ziaren (m.in. Coinbase, Binance, OKX).</p>
+
+<h2 class="pb">5. Sprawdzenie wyników</h2>
+<p>Wynik porównaliśmy z WalletExplorer, czyli niezależną, darmową bazą portfeli z nazwami.</p>
+<ul>
+<li><b>Trafność:</b> 707 z 707 adresów dołączonych przez klastry WalletExplorer przypisuje tej samej giełdzie co my. Żadnego adresu nie przypisaliśmy innej giełdzie.</li>
+<li><b>Pokrycie:</b> w losowej próbce WalletExplorer wskazał 100 adresów giełdowych. My rozpoznajemy 75 z nich, a licząc wartością 95% BTC. Brakuje głównie Luno (14 adresów), dla której nie mamy ziarna.</li>
+<li><b>Adresy depozytowe:</b> WalletExplorer nie zalicza ich do portfeli giełd, bo sam nie stosuje tej heurystyki. Ten test ich nie potwierdza; potrzebny jest osobny.</li>
+</ul>
+<div class="box">To inne miary niż 60–80% z publikacji i tylko jeden dzień. Zyskaliśmy jednak gotowy test: tą samą miarą sprawdzimy metodę z publikacji na tych samych danych.</div>
+
+<img src="../../results/day_20261103/png/godzinowe.png" alt="Wpłaty i wypłaty co godzinę">
+<p class="cap">Wpłaty (pomarańczowe), wypłaty (niebieskie) i netflow (linia) co godzinę, 3.11.2026, wszystkie rozpoznane giełdy razem.</p>
+
+<h2>6. Prace, na których opiera się prototyp</h2>
+<ul>
+<li><b>Meiklejohn i in. (2013), „A Fistful of Bitcoins”, IMC.</b> Wprowadza heurystykę wspólnych wejść i heurystykę reszty. Ostrzega, że błędnie rozpoznana reszta skleja klastry w superklastry. Bierzemy wspólne wejścia, reszty na razie nie.</li>
+<li><b>Kappos i in. (2022), „How to Peel a Million”, USENIX Security.</b> Sprawdza klastry na danych Chainalysis. Pokazuje, że błędne klastry to głównie CoinJoiny. Stąd nasz filtr CoinJoin i walidacja zewnętrzną bazą.</li>
+<li><b>Möser i Narayanan (2022), „Resurrecting Address Clustering in Bitcoin”, Financial Cryptography.</b> Łączy 26 heurystyk reszty w model uczony. Pokazuje, że łączenie bez zabezpieczeń daje superklaster 224 mln adresów. Stąd nasza kontrola konfliktów etykiet (wynik: 0 konfliktów).</li>
+</ul>
+
+<h2>7. Ograniczenia</h2>
+<ul>
+<li>Tylko jeden dzień: klastry i adresy depozytowe rosną z czasem, więc część adresów giełd jest jeszcze niewidoczna.</li>
+<li>Brak list adresów dla największych współczesnych giełd (Coinbase, aktualny Binance, OKX).</li>
+<li>WalletExplorer to punkt odniesienia, a nie pewna prawda.</li>
+<li>Własny węzeł Bitcoin Core jest, ale stoi na 29.10.2025, dlatego dzień pobraliśmy z publicznego API.</li>
+</ul>
+
+<h2>8. Kolejne kroki</h2>
+<ol>
+<li>Przeczytać 3 publikacje (60–80%) i przenieść ich metodę do pipeline'u.</li>
+<li>Zmierzyć ją naszym testem trafności i pokrycia, potem pogłębić (np. depozyty w oknie wielu dni, listy Proof of Reserves jako ziarna).</li>
+<li>Dosynchronizować własny węzeł (ok. rok zaległości) i policzyć wiele dni i miesięcy.</li>
+<li>Porównać serie dzienne z darmowymi danymi rynkowymi.</li>
+</ol>
+
+</body>
+</html>

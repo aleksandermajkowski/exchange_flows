@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Skrypt do spotkania — przepływy giełdowe BTC</title>
+<style>
+@page { size: A4; margin: 15mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #1f2733; margin: 0; }
+h1 { font-size: 18pt; margin: 0 0 1mm; color: #15223B; }
+.sub { color: #5A6472; margin: 0 0 4mm; font-size: 10pt; }
+h2 { font-size: 13pt; color: #15223B; margin: 6mm 0 2mm; border-bottom: 1px solid #DAD6CB; padding-bottom: 1mm; }
+h3 { font-size: 11.5pt; color: #A8520C; margin: 3mm 0 1mm; }
+p { margin: 0 0 2mm; }
+ul, ol { margin: 0 0 2mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+.say { background: #FBF1E6; border-left: 3px solid #C4610F; padding: 2mm 3mm; margin: 2mm 0; }
+.say::before { content: "Mówisz: "; font-weight: 700; color: #A8520C; }
+.why { background: #F6F5F1; border-left: 3px solid #2C5F9E; padding: 2mm 3mm; margin: 2mm 0; }
+.why::before { content: "Po ludzku: "; font-weight: 700; color: #2C5F9E; }
+.q { margin: 1mm 0 2mm; }
+.q b { color: #15223B; }
+table { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 1mm 0 2mm; }
+th, td { border: 1px solid #DAD6CB; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
+th { background: #F1EFE9; }
+.pb { break-before: page; }
+.say, .why, .warn, .q, li, tr { break-inside: avoid; }
+h2, h3 { break-after: avoid; }
+.warn { border: 1px solid #C4610F; padding: 2mm 3mm; margin: 2mm 0; }
+</style>
+</head>
+<body>
+
+<h1>Skrypt do spotkania</h1>
+<p class="sub">Do czytania w trakcie, obok notatki „Przepływy giełdowe BTC — stan prac”. Numery sekcji są takie same jak w notatce.</p>
+
+<div class="warn"><b>Na start, w jednym zdaniu:</b> mamy działający, darmowy prototyp na jednym dniu łańcucha: rozpoznaje 8 508 adresów 7 giełd, liczy ich wpłaty i wypłaty co godzinę i ma test, który pokazał 0 pomyłek. Następny krok to wziąć metodę z 3 publikacji i zmierzyć ją tym samym testem.</div>
+
+<h2>1. Cel</h2>
+<div class="say">Chcemy sami policzyć przepływy BTC na giełdy i z giełd, bez kupowania danych. Najtrudniejsze jest rozpoznanie, które adresy należą do giełd, i na tym się skupiamy.</div>
+<div class="why">Firmy typu Glassnode sprzedają gotowe wykresy „ile BTC wpłynęło na giełdy”. My budujemy to samo od zera. Sam łańcuch Bitcoina jest publiczny, ale nie podpisuje adresów nazwami. Cała praca polega więc na zgadnięciu, czyj jest adres.</div>
+
+<h2>2. Ustalenia z ostatniego spotkania</h2>
+<div class="say">Ustaliliśmy, że nie kupujemy danych, że czytamy 3 publikacje o rozpoznawaniu adresów giełd i że potem wykorzystujemy i pogłębiamy ich metodę. Prototyp jest całkowicie darmowy, a do tego mamy już test, na którym tę metodę zmierzymy.</div>
+
+<h2>3. Co zrobiliśmy</h2>
+<p>Przejdź po tabeli z góry na dół. Przy każdym kroku możesz powiedzieć jedno zdanie:</p>
+<ul>
+<li><b>Dane.</b> Wzięliśmy jedną pełną dobę, 3 listopada 2026: 140 bloków, czyli ok. 619 tys. transakcji. Pobraliśmy je z publicznego API, bo własny węzeł jest nieaktualny (więcej w sekcji 7).</li>
+<li><b>Graf dwudzielny.</b> Zamiast rysować strzałki „adres → adres” robimy dwa rodzaje kropek: adresy i transakcje. Transakcja łączy się ze swoimi wejściami i wyjściami. Tak jest wierniej, bo w Bitcoinie jedna transakcja ma wiele wejść i wiele wyjść i nie wiadomo, które wejście „zapłaciło” któremu wyjściu. Do tego jest prościej: 1,98 mln krawędzi zamiast 5,29 mln. Największa transakcja ma 592 krawędzie zamiast 86 716.</li>
+<li><b>Filtr CoinJoin.</b> CoinJoin to transakcja, w której kilka obcych osób celowo składa się razem, żeby zatrzeć ślady. Takie transakcje wyrzucamy przed łączeniem adresów, bo inaczej skleilibyśmy obcych ludzi w jednego właściciela. Tego dnia było ich 666 (0,11%).</li>
+<li><b>Klastry wspólnych wejść.</b> Żeby wydać pieniądze z adresu, trzeba mieć jego klucz. Jeśli jedna transakcja wydaje z pięciu adresów naraz, to ktoś miał klucze do wszystkich pięciu, czyli to jeden właściciel. Tak łączymy adresy w „klastry” (grupy jednego właściciela): 676 tys. adresów → 419 tys. właścicieli.</li>
+<li><b>Ziarna.</b> To adresy, o których na pewno wiemy, że są giełdowe: z oficjalnych list (np. Bitfinex publikuje swoje) i z WalletExplorer. Tego dnia aktywnych było 50.</li>
+<li><b>Rozlanie etykiet.</b> Jeśli ziarno siedzi w klastrze, cały klaster dostaje etykietę giełdy. Z 50 ziaren zrobiło się 8 508 adresów, 170 razy więcej.</li>
+<li><b>Adresy depozytowe.</b> Giełda daje każdemu klientowi osobny adres do wpłat, a potem zgarnia te wpłaty do swojego głównego, „gorącego” portfela. Jeśli widzimy, że czyjś mały adres przelewa wszystko jednym ruchem do gorącego portfela giełdy, uznajemy go za depozyt tej giełdy. Takich adresów było 458.</li>
+<li><b>Przepływy.</b> Dla każdej transakcji liczymy, ile BTC weszło na adresy giełdy z zewnątrz (wpłata) i ile wyszło z giełdy na zewnątrz (wypłata). Przelewy wewnątrz giełdy się nie liczą.</li>
+</ul>
+<div class="why">Szczerze: to wszystko jest zrobione i działa, ale tylko dla jednego dnia. Kod jest w <code>proto/</code>, wyniki w <code>results/day_20261103/</code>.</div>
+
+<h2>4. Wyniki</h2>
+<div class="say">Tego dnia na rozpoznane giełdy wpłynęło 5 704 BTC, a wypłynęło 4 909 BTC, czyli netto +795 BTC. Największy ruch ma Kraken, a najwięcej netto przybyło na Crypto.com i Bitfinex.</div>
+<div class="why">Netflow dodatni oznacza, że ludzie więcej wpłacili, niż wypłacili. Na rynku zwykle odczytuje się to jako szykowanie się do sprzedaży, ale z jednego dnia nie wolno wyciągać takich wniosków. Kraken ma prawie równe wpłaty i wypłaty, bo przez jego klaster przechodzi duży ruch w obie strony.</div>
+<p class="q"><b>Jeśli zapyta, czemu nie ma Binance i Coinbase:</b> nie mamy dla nich aktualnych ziaren. Bez ziarna nie ma od czego zacząć rozlewania etykiet. Pomogą tu listy Proof of Reserves (giełdy same publikują swoje adresy) albo metoda z publikacji, która rozpoznaje giełdy po zachowaniu, a nie po liście.</p>
+
+<h2>5. Sprawdzenie wyników</h2>
+<div class="say">Porównaliśmy wynik z WalletExplorer, czyli niezależną bazą portfeli z nazwami. Żaden adres nie trafił do złej giełdy. Rozpoznajemy 75% adresów giełdowych z losowej próbki, a licząc wartością 95%.</div>
+<div class="why">Trafność mówi, czy to, co nazwaliśmy giełdą X, naprawdę jest giełdą X. Wyszło 707 z 707. Pokrycie mówi, ile prawdziwych adresów giełd w ogóle znaleźliśmy. Wylosowaliśmy adresy, o które nie pytaliśmy wcześniej; WalletExplorer uznał 100 z nich za giełdowe, a my rozpoznaliśmy 75. Brakujące to głównie mała giełda Luno, której nie mamy w ziarnach. Te 25 adresów to jednak tylko 5% wartości, czyli głównie drobne kwoty.</div>
+<p class="q"><b>Jeśli zapyta, czy 100% trafności to nie za pięknie:</b> tak, trzeba to brać ostrożnie. Te 707 adresów pochodzi z czterech giełd i jest pogrupowanych w klastry, więc niezależnych przypadków jest mniej, niż sugeruje liczba. Uczciwie: przy 0 błędach na 707 statystyka mówi tylko, że błędów jest najpewniej poniżej 0,5%. Pokrycie 75 ze 100 to przedział ufności ok. 66–82%.</p>
+<p class="q"><b>Jeśli zapyta o depozyty:</b> tych 458 adresów nie umiemy jeszcze sprawdzić. WalletExplorer nie łączy depozytów z giełdami, bo nie stosuje tej heurystyki. To otwarty punkt.</p>
+<p class="q"><b>Jeśli zapyta, jak to się ma do 60–80% z publikacji:</b> to nie jest ta sama miara, więc nie porównujemy tych liczb wprost. Ważne jest co innego: mamy już test i na tych samych danych zmierzymy nim metodę z publikacji. Wtedy porównanie będzie uczciwe.</p>
+<p><b>Wykres:</b> słupki pomarańczowe to wpłaty, niebieskie to wypłaty, a linia to różnica co godzinę. Pokazuje, że cały pipeline daje ciągłą serię w czasie, a nie jedną liczbę.</p>
+
+<h2>6. Trzy prace, z których korzystamy</h2>
+<p>Te trzy prace są przeczytane z oryginałów (PDF), a notatki z liczbami i linkami są w <code>research/heurystyki_i_metodologia.md</code>. Na nich opiera się prototyp. Przy każdej: o czym jest, co znaleźli, co bierzemy.</p>
+
+<h3>Meiklejohn i in., „A Fistful of Bitcoins” (IMC 2013)</h3>
+<ul>
+<li><b>O czym:</b> pierwsza duża praca pokazująca, że Bitcoin nie jest anonimowy. Autorzy łączyli adresy w właścicieli, a potem sami robili transakcje z serwisami (giełdami, sklepami), żeby poznać ich adresy i podpisać klastry nazwami.</li>
+<li><b>Dwie heurystyki:</b> (1) wspólne wejścia, ta sama co u nas, dała ok. 5,58 mln klastrów; (2) „reszta”: w płatności zwykle jedno wyjście to zapłata, a drugie to reszta wracająca do nadawcy, więc resztę też można dołączyć do nadawcy.</li>
+<li><b>Ostrzeżenie:</b> reszta jest ryzykowna. Bez zabezpieczeń 13% połączeń było fałszywych. Po poprawkach (np. odczekaniu tygodnia) spadło to do 0,17%, ale i tak powstał superklaster 1,6 mln kluczy, czyli sklejenie wielu różnych właścicieli w jednego.</li>
+<li><b>Co bierzemy:</b> wspólne wejścia tak, reszty na razie nie. Jedno błędne połączenie mogłoby skleić dwie giełdy w jedną i zepsuć przepływy.</li>
+</ul>
+
+<h3>Kappos i in., „How to Peel a Million: Validating and Expanding Bitcoin Clusters” (USENIX Security 2022)</h3>
+<ul>
+<li><b>O czym:</b> jak sprawdzić, czy klastry są dobre. Autorzy mieli dane od Chainalysis (firmy, która zawodowo robi taką analizę): 60 klastrów prawdziwych i 60 fałszywych.</li>
+<li><b>Co znaleźli:</b> fałszywe klastry powstają głównie przez CoinJoiny. Zaproponowali śledzenie „łańcuchów obierania” (peel chain), gdy ktoś wydaje po kawałku z jednej kwoty. Pomyłki przy rozpoznawaniu reszty wynosiły tam 0,02%, a w najlepszej innej metodzie 12,7%. Ich klasyfikator odróżniał dobre klastry od złych z dokładnością 89,2%.</li>
+<li><b>Co bierzemy:</b> filtr CoinJoin przed łączeniem adresów i zasadę, że wynik zawsze sprawdzamy zewnętrzną bazą (u nas WalletExplorer).</li>
+</ul>
+
+<h3>Möser i Narayanan, „Resurrecting Address Clustering in Bitcoin” (Financial Cryptography 2022)</h3>
+<ul>
+<li><b>O czym:</b> czy da się bezpiecznie używać heurystyki reszty. Autorzy zebrali 26 prostych reguł rozpoznawania reszty i połączyli je w model uczony (las losowy).</li>
+<li><b>Co znaleźli:</b> model rozpoznaje resztę bardzo dobrze (82% reszt przy 0,06% fałszywych alarmów). Pokazali też, co się dzieje bez zabezpieczeń: powstaje superklaster 224 mln adresów, do którego wpada 113 z 273 znanych firm. Dlatego łączą tylko przy pewności powyżej 99% i blokują łączenia, które skleiłyby dwie znane firmy.</li>
+<li><b>Co bierzemy:</b> kontrolę konfliktów etykiet, czyli sprawdzanie, czy żaden klaster nie zawiera ziaren dwóch różnych giełd. U nas konfliktów jest 0. Ich model reszty to kandydat na „pogłębienie” metody, ale dopiero z ich zabezpieczeniami.</li>
+</ul>
+
+<p class="q"><b>Dodatkowo, tylko streszczenie (nie pełny tekst):</b> Victor, „Address Clustering Heuristics for Ethereum” (FC 2020). Opisuje heurystykę adresów depozytowych na Ethereum, a nasza wersja na Bitcoinie jest na niej wzorowana.</p>
+
+<div class="warn"><b>Uwaga dla Ciebie:</b> te trzy prace to podstawa prototypu. Jeśli promotor miał na myśli inne trzy publikacje (te z dokładnością 60–80%), powiedz wprost, że te przeczytamy jako następne, i poproś o tytuły albo linki. Nasz test jest gotowy, żeby zmierzyć ich metodę.</div>
+
+<h2>7. Ograniczenia, czyli czego jeszcze nie ma</h2>
+<ul>
+<li><b>Jeden dzień.</b> Klastry rosną z czasem: adres, który giełda wyda dopiero jutro, dziś jeszcze nie jest połączony. Na wielu dniach rozpoznamy więcej.</li>
+<li><b>Brak dużych giełd</b> (Coinbase, aktualny Binance, OKX), bo brakuje ich ziaren.</li>
+<li><b>WalletExplorer</b> to ściąga do porównania, a nie pewna prawda. Ma własne błędy i starsze dane.</li>
+<li><b>Węzeł.</b> Własny węzeł Bitcoin Core (pełne archiwum, ok. 739 GB) jest, ale stoi na 29.10.2025 i trzeba go dosynchronizować o ok. rok. Zajmie to kilka godzin. Nie uruchamialiśmy go jeszcze.</li>
+</ul>
+
+<h2>8. Kolejne kroki</h2>
+<div class="say">Najpierw publikacje: czytamy je, przenosimy ich metodę i mierzymy ją naszym testem. Potem ją pogłębiamy i liczymy wiele dni na własnym węźle.</div>
+<ol>
+<li>Przeczytać 3 publikacje (60–80%) i opisać ich metodę.</li>
+<li>Wbudować ją w pipeline i zmierzyć tym samym testem (trafność, pokrycie) na tym samym dniu.</li>
+<li>Pogłębić: depozyty w oknie wielu dni, listy Proof of Reserves jako ziarna, ostrożnie model reszty z Möser i Narayanan.</li>
+<li>Dosynchronizować węzeł i policzyć dłuższy okres, a potem porównać serie dzienne z darmowymi danymi rynkowymi.</li>
+</ol>
+
+<h2>Słowniczek na wszelki wypadek</h2>
+<table>
+<tr><th>Słowo</th><th>Znaczy</th></tr>
+<tr><td>Adres</td><td>„Numer konta” w Bitcoinie. Jedna osoba może mieć ich tysiące.</td></tr>
+<tr><td>Transakcja, wejścia, wyjścia</td><td>Przelew. Wejścia to adresy, z których wydajemy, a wyjścia to adresy, które dostają pieniądze (w tym często reszta dla nadawcy).</td></tr>
+<tr><td>UTXO</td><td>Niewydane wyjście, czyli „moneta”, którą da się wydać tylko w całości. Stąd biorą się reszty.</td></tr>
+<tr><td>Klaster</td><td>Grupa adresów, które uznajemy za jednego właściciela.</td></tr>
+<tr><td>Heurystyka</td><td>Reguła „na oko”, która zwykle działa, ale nie zawsze.</td></tr>
+<tr><td>Ziarno</td><td>Adres, o którym wiemy na pewno, że jest giełdowy. Od niego rozlewamy etykietę.</td></tr>
+<tr><td>Gorący portfel</td><td>Główny adres giełdy do codziennych wypłat i zbierania wpłat.</td></tr>
+<tr><td>Adres depozytowy</td><td>Adres, który giełda daje klientowi do wpłat i potem opróżnia do gorącego portfela.</td></tr>
+<tr><td>CoinJoin</td><td>Wspólna transakcja wielu obcych osób, która zaciera ślady.</td></tr>
+<tr><td>Inflow, outflow, netflow</td><td>Wpłaty na giełdę, wypłaty z giełdy i ich różnica.</td></tr>
+<tr><td>Trafność, pokrycie</td><td>Ile z tego, co oznaczyliśmy, jest dobrze oznaczone, oraz ile z prawdziwych adresów giełd znaleźliśmy.</td></tr>
+</table>
+
+</body>
+</html>
