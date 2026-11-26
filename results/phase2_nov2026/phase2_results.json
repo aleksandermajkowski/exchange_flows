@@ -1,0 +1,1579 @@
+{
+  "meta": {
+    "blocks_dir": "/mnt/dysk8tb/exchange_flows/blocks_20261101_20261105",
+    "run_utc": "2026-11-26T14:27:32.547194+00:00"
+  },
+  "dane": {
+    "dni": [
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05"
+    ],
+    "liczba_dni": 6,
+    "bloki": 691,
+    "od_bloku": 974042,
+    "do_bloku": 974732,
+    "transakcje": 2740162,
+    "adresy_unikalne": 2627655,
+    "wiersze_wejsc_wyjsc": 11878423,
+    "wolumen_wyjsc_btc": 5496530.28957911,
+    "typy_adresow_proc": {
+      "P2PKH_1": 10.193918151355486,
+      "P2SH_3": 8.26417471091144,
+      "P2WPKH_bc1q": 68.2073940452609,
+      "P2WSH_bc1q": 4.390797117582027,
+      "P2TR_bc1p": 8.943297350679599
+    }
+  },
+  "graf": {
+    "wezly_dwudzielny": 5367817,
+    "krawedzie_dwudzielny": 9170048,
+    "krawedzie_projekcja": 28275101,
+    "stosunek_proj_do_bip": 3.0834190835206097,
+    "tx_wiele_na_wiele": 118545,
+    "tx_wiele_na_wiele_proc": 4.326204071146159,
+    "wolumen_wiele_na_wiele_proc": 8.556318234926941,
+    "max_krawedzi_proj_1tx": 268086,
+    "jej_krawedzi_bip": 1037
+  },
+  "coinjoin": {
+    "tx_oznaczone": 1879,
+    "proc_tx": 0.06857258804406455,
+    "whirlpool_5x5": 0,
+    "wasabi_like": 509,
+    "general_cj": 1843
+  },
+  "ziarna": {
+    "aktywne_oficjalne": 9,
+    "aktywne_bazowe_12_11_styl": 22,
+    "aktywne_rozszerzone_lacznie": 146,
+    "zrodla": {
+      "official": 9,
+      "we_top_active": 13,
+      "we_entity_top50": 124
+    },
+    "gieldy_z_ziarnami": [
+      "bitfinex",
+      "bitmex",
+      "bitstamp",
+      "bybit",
+      "coinmotion",
+      "coinspot",
+      "cryptocom",
+      "huobi",
+      "kraken",
+      "luno",
+      "mercadobitcoin",
+      "okx",
+      "poloniex"
+    ],
+    "liczba_gield_z_ziarnami": 13
+  },
+  "exp1_window_scaling": [
+    {
+      "window_days": 1,
+      "dates": [
+        "2026-11-03"
+      ],
+      "seeds_active_base": 18,
+      "seeds_active_ext": 69,
+      "window_labeled_addrs": 8072,
+      "day3_labeled_addrs_base": 7846,
+      "day3_labeled_addrs": 8072,
+      "day3_exchanges": 10,
+      "day3_recall_base_pct": 72.28915662650603,
+      "day3_recall_addr_pct": 72.28915662650603,
+      "day3_recall_btc_pct": 94.65309886933319,
+      "day3_recall_n": 83,
+      "day3_recall_match": 60,
+      "day3_recall_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 60
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 0
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 0
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 0
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 0
+        }
+      },
+      "precision_pct": 100.0,
+      "precision_n": 2445,
+      "konflikty": 0,
+      "najwiekszy_klaster": 12584
+    },
+    {
+      "window_days": 2,
+      "dates": [
+        "2026-11-02",
+        "2026-11-03"
+      ],
+      "seeds_active_base": 20,
+      "seeds_active_ext": 101,
+      "window_labeled_addrs": 16208,
+      "day3_labeled_addrs_base": 8610,
+      "day3_labeled_addrs": 8838,
+      "day3_exchanges": 10,
+      "day3_recall_base_pct": 74.69879518072288,
+      "day3_recall_addr_pct": 75.90361445783132,
+      "day3_recall_btc_pct": 96.25856732577283,
+      "day3_recall_n": 83,
+      "day3_recall_match": 63,
+      "day3_recall_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 60
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 0
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 1
+        }
+      },
+      "precision_pct": 100.0,
+      "precision_n": 2448,
+      "konflikty": 0,
+      "najwiekszy_klaster": 19989
+    },
+    {
+      "window_days": 3,
+      "dates": [
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04"
+      ],
+      "seeds_active_base": 22,
+      "seeds_active_ext": 117,
+      "window_labeled_addrs": 20933,
+      "day3_labeled_addrs_base": 9636,
+      "day3_labeled_addrs": 9885,
+      "day3_exchanges": 10,
+      "day3_recall_base_pct": 78.3132530120482,
+      "day3_recall_addr_pct": 81.92771084337349,
+      "day3_recall_btc_pct": 97.5462418144154,
+      "day3_recall_n": 83,
+      "day3_recall_match": 68,
+      "day3_recall_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 62
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 0
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 3
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 2
+        }
+      },
+      "precision_pct": 100.0,
+      "precision_n": 2453,
+      "konflikty": 0,
+      "najwiekszy_klaster": 26142
+    },
+    {
+      "window_days": 4,
+      "dates": [
+        "2026-11-01",
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04"
+      ],
+      "seeds_active_base": 22,
+      "seeds_active_ext": 122,
+      "window_labeled_addrs": 27859,
+      "day3_labeled_addrs_base": 10062,
+      "day3_labeled_addrs": 10313,
+      "day3_exchanges": 10,
+      "day3_recall_base_pct": 78.3132530120482,
+      "day3_recall_addr_pct": 81.92771084337349,
+      "day3_recall_btc_pct": 97.5462418144154,
+      "day3_recall_n": 83,
+      "day3_recall_match": 68,
+      "day3_recall_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 62
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 0
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 3
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 2
+        }
+      },
+      "precision_pct": 100.0,
+      "precision_n": 2454,
+      "konflikty": 0,
+      "najwiekszy_klaster": 29675
+    },
+    {
+      "window_days": 5,
+      "dates": [
+        "2026-11-01",
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "seeds_active_base": 22,
+      "seeds_active_ext": 146,
+      "window_labeled_addrs": 52581,
+      "day3_labeled_addrs_base": 13094,
+      "day3_labeled_addrs": 13911,
+      "day3_exchanges": 10,
+      "day3_recall_base_pct": 78.3132530120482,
+      "day3_recall_addr_pct": 97.59036144578313,
+      "day3_recall_btc_pct": 99.98526174069293,
+      "day3_recall_n": 83,
+      "day3_recall_match": 81,
+      "day3_recall_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 62
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 13
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 3
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 2
+        }
+      },
+      "precision_pct": 100.0,
+      "precision_n": 2468,
+      "konflikty": 0,
+      "najwiekszy_klaster": 40104
+    }
+  ],
+  "exp2_h4_rf_change_classifier": {
+    "n_train_tx": 10049,
+    "n_test_tx": 5751,
+    "pairwise_tx_accuracy": 0.8979307946444096,
+    "roc_auc": 0.9664011166958602,
+    "pr_auc": 0.9673275060574185,
+    "tpr_at_fpr_0_1pct": 0.3282907320466006,
+    "thr_at_fpr_0_1pct": 0.9808771620194929,
+    "tpr_at_fpr_1pct": 0.6506694487915146,
+    "thr_at_fpr_1pct": 0.8398078448382836,
+    "tpr_at_fpr_5pct": 0.8160319944357503,
+    "eval_p99": {
+      "threshold": 0.99,
+      "precision": 0.9985283296541575,
+      "tpr_recall": 0.23595896365849417,
+      "fpr": 0.0003477656059815684,
+      "tp": 1357,
+      "fp": 2
+    },
+    "eval_p95": {
+      "threshold": 0.95,
+      "precision": 0.9967141292442497,
+      "tpr_recall": 0.4747000521648409,
+      "fpr": 0.001564945226917058,
+      "tp": 2730,
+      "fp": 9
+    },
+    "eval_p90": {
+      "threshold": 0.9,
+      "precision": 0.9926762282575526,
+      "tpr_recall": 0.565640758129021,
+      "fpr": 0.004173187271778821,
+      "tp": 3253,
+      "fp": 24
+    },
+    "baseline_h3_votes2": {
+      "precision": 0.9521563342318059,
+      "tpr_recall": 0.24569640062597808,
+      "fpr": 0.012345679012345678,
+      "tp": 1413,
+      "fp": 71
+    },
+    "baseline_h2_naive": {
+      "precision": 0.6323578876555668,
+      "tpr_recall": 0.3268996696226743,
+      "fpr": 0.19005390366892713,
+      "tp": 1880,
+      "fp": 1093
+    },
+    "top_features": [
+      {
+        "feature": "output_pos",
+        "importance": 0.18142089197244834
+      },
+      {
+        "feature": "trailing_zeros_diff",
+        "importance": 0.10247252529159491
+      },
+      {
+        "feature": "script_type_match_cand",
+        "importance": 0.08443756188438034
+      },
+      {
+        "feature": "script_type_match_other",
+        "importance": 0.07965383100886325
+      },
+      {
+        "feature": "other_same_type_as_in",
+        "importance": 0.06823745666087411
+      },
+      {
+        "feature": "cand_same_type_as_in",
+        "importance": 0.06301407129722292
+      },
+      {
+        "feature": "log_val_diff",
+        "importance": 0.050059716052329346
+      },
+      {
+        "feature": "trailing_zeros_cand",
+        "importance": 0.047816154699813436
+      },
+      {
+        "feature": "cand_value_share",
+        "importance": 0.04266956148229019
+      },
+      {
+        "feature": "trailing_zeros_other",
+        "importance": 0.0408547736030218
+      },
+      {
+        "feature": "log_val_other",
+        "importance": 0.03982025427078792
+      },
+      {
+        "feature": "log_val_cand",
+        "importance": 0.03570824195991201
+      }
+    ]
+  },
+  "exp2_ablation_table": [
+    {
+      "variant": "A1_H1_bez_CJ",
+      "klastry_wszystkie": 1388151,
+      "redukcja_proc": 47.17148940785605,
+      "najwiekszy_klaster": 40104,
+      "top5_klastrow": [
+        40104,
+        37490,
+        35413,
+        31770,
+        31366
+      ],
+      "konflikty_etykiet": 0,
+      "konflikty_szczegoly": [],
+      "zablokowane_konflikty_guard": 0,
+      "adresy_gield_lacznie": 52581,
+      "liczba_gield": 13,
+      "precyzja_we_znane_n": 2468,
+      "precyzja_we_ta_sama": 2468,
+      "precyzja_we_inna_gielda": 0,
+      "precyzja_we_inny_serwis": 0,
+      "precyzja_we_proc": 100.0,
+      "pokrycie_we_n": 83,
+      "pokrycie_we_zgodne": 81,
+      "pokrycie_we_bledne": 0,
+      "pokrycie_we_proc": 97.59036144578313,
+      "pokrycie_btc_proc": 99.98526174069293,
+      "pokrycie_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 62
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 13
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 3
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 2
+        }
+      }
+    },
+    {
+      "variant": "A2_H1_plus_CJ",
+      "klastry_wszystkie": 1469495,
+      "redukcja_proc": 44.07580142750855,
+      "najwiekszy_klaster": 40104,
+      "top5_klastrow": [
+        40104,
+        37490,
+        35413,
+        31706,
+        31366
+      ],
+      "konflikty_etykiet": 0,
+      "konflikty_szczegoly": [],
+      "zablokowane_konflikty_guard": 0,
+      "adresy_gield_lacznie": 52581,
+      "liczba_gield": 13,
+      "precyzja_we_znane_n": 2468,
+      "precyzja_we_ta_sama": 2468,
+      "precyzja_we_inna_gielda": 0,
+      "precyzja_we_inny_serwis": 0,
+      "precyzja_we_proc": 100.0,
+      "pokrycie_we_n": 83,
+      "pokrycie_we_zgodne": 81,
+      "pokrycie_we_bledne": 0,
+      "pokrycie_we_proc": 97.59036144578313,
+      "pokrycie_btc_proc": 99.98526174069293,
+      "pokrycie_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 62
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 13
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 3
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 2
+        }
+      }
+    },
+    {
+      "variant": "A3_H1_CJ_Naiwna_H2_Meiklejohn",
+      "klastry_wszystkie": 1339491,
+      "redukcja_proc": 49.02333068838946,
+      "najwiekszy_klaster": 473387,
+      "top5_klastrow": [
+        473387,
+        35413,
+        5604,
+        4336,
+        4102
+      ],
+      "konflikty_etykiet": 1,
+      "konflikty_szczegoly": [
+        {
+          "klaster_rozmiar": 473387,
+          "gieldy": [
+            "bitfinex",
+            "bybit",
+            "coinspot",
+            "huobi",
+            "kraken",
+            "luno",
+            "poloniex"
+          ]
+        }
+      ],
+      "zablokowane_konflikty_guard": 0,
+      "adresy_gield_lacznie": 114,
+      "liczba_gield": 10,
+      "precyzja_we_znane_n": 0,
+      "precyzja_we_ta_sama": 0,
+      "precyzja_we_inna_gielda": 0,
+      "precyzja_we_inny_serwis": 0,
+      "precyzja_we_proc": null,
+      "pokrycie_we_n": 83,
+      "pokrycie_we_zgodne": 0,
+      "pokrycie_we_bledne": 0,
+      "pokrycie_we_proc": 0.0,
+      "pokrycie_btc_proc": 0.0,
+      "pokrycie_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 0
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 0
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 0
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 0
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 0
+        }
+      }
+    },
+    {
+      "variant": "A4_H1_CJ_H3_MultiSignal_Guarded",
+      "klastry_wszystkie": 1403223,
+      "redukcja_proc": 46.59789812589552,
+      "najwiekszy_klaster": 111923,
+      "top5_klastrow": [
+        111923,
+        38834,
+        36962,
+        35413,
+        17314
+      ],
+      "konflikty_etykiet": 0,
+      "konflikty_szczegoly": [],
+      "zablokowane_konflikty_guard": 1,
+      "adresy_gield_lacznie": 161219,
+      "liczba_gield": 13,
+      "precyzja_we_znane_n": 2468,
+      "precyzja_we_ta_sama": 2468,
+      "precyzja_we_inna_gielda": 0,
+      "precyzja_we_inny_serwis": 0,
+      "precyzja_we_proc": 100.0,
+      "pokrycie_we_n": 83,
+      "pokrycie_we_zgodne": 81,
+      "pokrycie_we_bledne": 0,
+      "pokrycie_we_proc": 97.59036144578313,
+      "pokrycie_btc_proc": 99.98526174069293,
+      "pokrycie_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 62
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 13
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 3
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 2
+        }
+      }
+    },
+    {
+      "variant": "A5a_H1_CJ_H4_RF_p99_Guarded",
+      "klastry_wszystkie": 1418375,
+      "redukcja_proc": 46.02126230422182,
+      "najwiekszy_klaster": 40106,
+      "top5_klastrow": [
+        40106,
+        37513,
+        35413,
+        32633,
+        31708
+      ],
+      "konflikty_etykiet": 0,
+      "konflikty_szczegoly": [],
+      "zablokowane_konflikty_guard": 0,
+      "adresy_gield_lacznie": 52637,
+      "liczba_gield": 13,
+      "precyzja_we_znane_n": 2468,
+      "precyzja_we_ta_sama": 2468,
+      "precyzja_we_inna_gielda": 0,
+      "precyzja_we_inny_serwis": 0,
+      "precyzja_we_proc": 100.0,
+      "pokrycie_we_n": 83,
+      "pokrycie_we_zgodne": 81,
+      "pokrycie_we_bledne": 0,
+      "pokrycie_we_proc": 97.59036144578313,
+      "pokrycie_btc_proc": 99.98526174069293,
+      "pokrycie_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 62
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 13
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 3
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 2
+        }
+      },
+      "n_change_edges_added": 119377
+    },
+    {
+      "variant": "A5b_H1_CJ_H4_RF_p95_Guarded",
+      "klastry_wszystkie": 1359944,
+      "redukcja_proc": 48.244956053972075,
+      "najwiekszy_klaster": 64003,
+      "top5_klastrow": [
+        64003,
+        40134,
+        37605,
+        35413,
+        31716
+      ],
+      "konflikty_etykiet": 0,
+      "konflikty_szczegoly": [],
+      "zablokowane_konflikty_guard": 0,
+      "adresy_gield_lacznie": 52738,
+      "liczba_gield": 13,
+      "precyzja_we_znane_n": 2468,
+      "precyzja_we_ta_sama": 2468,
+      "precyzja_we_inna_gielda": 0,
+      "precyzja_we_inny_serwis": 0,
+      "precyzja_we_proc": 100.0,
+      "pokrycie_we_n": 83,
+      "pokrycie_we_zgodne": 81,
+      "pokrycie_we_bledne": 0,
+      "pokrycie_we_proc": 97.59036144578313,
+      "pokrycie_btc_proc": 99.98526174069293,
+      "pokrycie_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 62
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 13
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 3
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 2
+        }
+      },
+      "n_change_edges_added": 263008
+    },
+    {
+      "variant": "A6_H1_CJ_plus_H7_Depozyty",
+      "klastry_wszystkie": 1469495,
+      "redukcja_proc": 44.07580142750855,
+      "najwiekszy_klaster": 40104,
+      "top5_klastrow": [
+        40104,
+        37490,
+        35413,
+        31706,
+        31366
+      ],
+      "konflikty_etykiet": 0,
+      "konflikty_szczegoly": [],
+      "zablokowane_konflikty_guard": 0,
+      "adresy_gield_lacznie": 66612,
+      "liczba_gield": 13,
+      "precyzja_we_znane_n": 2468,
+      "precyzja_we_ta_sama": 2468,
+      "precyzja_we_inna_gielda": 0,
+      "precyzja_we_inny_serwis": 0,
+      "precyzja_we_proc": 100.0,
+      "pokrycie_we_n": 83,
+      "pokrycie_we_zgodne": 81,
+      "pokrycie_we_bledne": 0,
+      "pokrycie_we_proc": 97.59036144578313,
+      "pokrycie_btc_proc": 99.98526174069293,
+      "pokrycie_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 62
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 13
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 3
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 2
+        }
+      },
+      "depozyty_szczegoly": {
+        "gorace_portfele": 109,
+        "klastry_depozytowe_dodane": 2937,
+        "klastry_depozytowe_konfliktowe_odrzucone": 0,
+        "adresy_depozytowe_dodane": 14031
+      }
+    },
+    {
+      "variant": "A7_COMBINED_H1_CJ_RF99_H7",
+      "klastry_wszystkie": 1418375,
+      "redukcja_proc": 46.02126230422182,
+      "najwiekszy_klaster": 40106,
+      "top5_klastrow": [
+        40106,
+        37513,
+        35413,
+        32633,
+        31708
+      ],
+      "konflikty_etykiet": 0,
+      "konflikty_szczegoly": [],
+      "zablokowane_konflikty_guard": 0,
+      "adresy_gield_lacznie": 66851,
+      "liczba_gield": 13,
+      "precyzja_we_znane_n": 2468,
+      "precyzja_we_ta_sama": 2468,
+      "precyzja_we_inna_gielda": 0,
+      "precyzja_we_inny_serwis": 0,
+      "precyzja_we_proc": 100.0,
+      "pokrycie_we_n": 83,
+      "pokrycie_we_zgodne": 81,
+      "pokrycie_we_bledne": 0,
+      "pokrycie_we_proc": 97.59036144578313,
+      "pokrycie_btc_proc": 99.98526174069293,
+      "pokrycie_wg_gieldy": {
+        "kraken": {
+          "n": 62,
+          "zgodne": 62
+        },
+        "luno": {
+          "n": 13,
+          "zgodne": 13
+        },
+        "huobi": {
+          "n": 3,
+          "zgodne": 1
+        },
+        "coinspot": {
+          "n": 3,
+          "zgodne": 3
+        },
+        "poloniex": {
+          "n": 2,
+          "zgodne": 2
+        }
+      },
+      "depozyty_szczegoly": {
+        "gorace_portfele": 110,
+        "klastry_depozytowe_dodane": 3028,
+        "klastry_depozytowe_konfliktowe_odrzucone": 0,
+        "adresy_depozytowe_dodane": 14214
+      }
+    }
+  ],
+  "exp2_deposit_forward_validation": {
+    "early_dates": [
+      "2026-11-01",
+      "2026-11-02"
+    ],
+    "late_dates": [
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05"
+    ],
+    "depozyty_wczesne_n": 751,
+    "h1_future_confirmed_same": 1,
+    "h1_future_confirmed_diff": 0,
+    "h1_future_precision_pct": 100.0,
+    "repeat_sweep_same": 37,
+    "repeat_sweep_diff": 0,
+    "repeat_sweep_consistency_pct": 100.0
+  },
+  "exp3_behavioral_classifier": {
+    "n_clusters_profiled": 15085,
+    "n_pos_exchange_clusters": 30,
+    "n_neg_hard_clusters": 97,
+    "n_neg_ordinary_clusters": 300,
+    "cv_metrics": {
+      "RandomForest": {
+        "cv_type": "StratifiedKFold",
+        "n_splits": 5,
+        "roc_auc": 0.931150293870697,
+        "pr_auc": 0.7472068177904104,
+        "precision": 0.8571428571428571,
+        "recall": 0.4,
+        "f1": 0.5454545454545455,
+        "best_thr_f1": 0.7241379310344827,
+        "best_thr": 0.275,
+        "best_thr_precision": 0.75,
+        "best_thr_recall": 0.7,
+        "accuracy": 0.9531615925058547
+      },
+      "LogisticRegression": {
+        "cv_type": "StratifiedKFold",
+        "n_splits": 5,
+        "roc_auc": 0.7425692695214107,
+        "pr_auc": 0.4111486615489742,
+        "precision": 0.23076923076923078,
+        "recall": 0.6,
+        "f1": 0.33333333333333337,
+        "best_thr_f1": 0.47368421052631576,
+        "best_thr": 0.625,
+        "best_thr_precision": 0.391304347826087,
+        "best_thr_recall": 0.6,
+        "accuracy": 0.8313817330210773
+      },
+      "RandomForest_GroupKFold_UnseenExchange": {
+        "cv_type": "GroupKFold_by_entity",
+        "n_splits": 5,
+        "n_unique_exchanges": 13,
+        "roc_auc": 0.8458858102434929,
+        "pr_auc": 0.46393841021782634,
+        "precision": 0.7,
+        "recall": 0.23333333333333334,
+        "f1": 0.35,
+        "best_thr_f1": 0.5671641791044775,
+        "best_thr": 0.175,
+        "best_thr_precision": 0.5135135135135135,
+        "best_thr_recall": 0.6333333333333333,
+        "accuracy": 0.9391100702576113
+      },
+      "RandomForest_GroupKFold_NoCoinbaseFlag": {
+        "cv_type": "GroupKFold_by_entity_no_cb",
+        "roc_auc": 0.7776238455079765,
+        "pr_auc": 0.3277770027803431,
+        "precision": 0.3333333333333333,
+        "recall": 0.1,
+        "f1": 0.15384615384615383,
+        "accuracy": 0.9227166276346604
+      }
+    },
+    "top_features": [
+      {
+        "feature": "log_vol_total",
+        "importance": 0.13971668875430016
+      },
+      {
+        "feature": "n_tx_out",
+        "importance": 0.08869635610531006
+      },
+      {
+        "feature": "n_coinbase_recv",
+        "importance": 0.07381296760952893
+      },
+      {
+        "feature": "mean_spent_btc",
+        "importance": 0.07303737848758682
+      },
+      {
+        "feature": "mean_recv_btc",
+        "importance": 0.06383408219752203
+      },
+      {
+        "feature": "share_p2sh",
+        "importance": 0.05425993686539854
+      },
+      {
+        "feature": "median_fee_sat",
+        "importance": 0.05257973790306725
+      },
+      {
+        "feature": "active_hours_frac",
+        "importance": 0.05164482640125734
+      },
+      {
+        "feature": "share_p2wpkh",
+        "importance": 0.04437685472115552
+      },
+      {
+        "feature": "max_addr_io_cnt",
+        "importance": 0.03941523257786861
+      },
+      {
+        "feature": "addr_reuse_ratio",
+        "importance": 0.037667913587617126
+      },
+      {
+        "feature": "max_tx_n_in",
+        "importance": 0.03604207106532
+      }
+    ],
+    "n_high_conf_unlabeled_candidates": 10,
+    "top_unlabeled_candidates": [
+      {
+        "cl": 14,
+        "ex_prob": 0.84,
+        "cluster_size": 5091,
+        "vol_recv_btc": 467.18058522,
+        "vol_spent_btc": 608.07434868,
+        "n_tx_total": 8056,
+        "n_cons_ge10": 28,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 2166,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.7682951702109284,
+        "top_addr": "17ruYVaxmeb49cT6FQpkUzbJGGdPzHSasN"
+      },
+      {
+        "cl": 1767,
+        "ex_prob": 0.835,
+        "cluster_size": 2742,
+        "vol_recv_btc": 1454.14851909,
+        "vol_spent_btc": 1422.4824186,
+        "n_tx_total": 5348,
+        "n_cons_ge10": 85,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 1830,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9782236132868901,
+        "top_addr": "1NLXkNzMQjQYqrnrzKSiWDEx9ozgoXxuph"
+      },
+      {
+        "cl": 41,
+        "ex_prob": 0.76,
+        "cluster_size": 11758,
+        "vol_recv_btc": 21828.65514032,
+        "vol_spent_btc": 22185.75253775,
+        "n_tx_total": 19645,
+        "n_cons_ge10": 375,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 4699,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9839042017248509,
+        "top_addr": "14yisKfBQV8keHjNhNv6U6qjjjUXnMzTL6"
+      },
+      {
+        "cl": 11470,
+        "ex_prob": 0.66,
+        "cluster_size": 749,
+        "vol_recv_btc": 716.91939554,
+        "vol_spent_btc": 712.36192125,
+        "n_tx_total": 1216,
+        "n_cons_ge10": 16,
+        "n_batch_ge10": 5,
+        "n_sweep_in": 220,
+        "active_hours_frac": 0.9666666666666667,
+        "io_balance_ratio": 0.9936429753214207,
+        "top_addr": "3GgyKowmQJ61RG7ena4TCywoEUL6bSJZzr"
+      },
+      {
+        "cl": 452,
+        "ex_prob": 0.66,
+        "cluster_size": 1060,
+        "vol_recv_btc": 149.56658737,
+        "vol_spent_btc": 145.44932124,
+        "n_tx_total": 7139,
+        "n_cons_ge10": 24,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 2957,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9724720193032508,
+        "top_addr": "bc1qmcx2377el75jxxg8y5673srdgj7v0jgjn4y0u2"
+      },
+      {
+        "cl": 108,
+        "ex_prob": 0.64,
+        "cluster_size": 2397,
+        "vol_recv_btc": 1483.54760149,
+        "vol_spent_btc": 1483.15592369,
+        "n_tx_total": 6112,
+        "n_cons_ge10": 197,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 2186,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9997359856875461,
+        "top_addr": "3EUDMLc5sHNSYBoc1nG2CA2it6w6d2iQEu"
+      },
+      {
+        "cl": 900,
+        "ex_prob": 0.64,
+        "cluster_size": 609,
+        "vol_recv_btc": 1213.20269202,
+        "vol_spent_btc": 1211.10120793,
+        "n_tx_total": 1568,
+        "n_cons_ge10": 48,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 242,
+        "active_hours_frac": 0.9916666666666667,
+        "io_balance_ratio": 0.998267821111985,
+        "top_addr": "bc1pwmgtu2wfmltaup6fdj6r7ur5f88qp3xg26dyt8h9yaxu9g7hu3psu90y0e"
+      },
+      {
+        "cl": 420,
+        "ex_prob": 0.64,
+        "cluster_size": 11099,
+        "vol_recv_btc": 102.30523489,
+        "vol_spent_btc": 112.86410063,
+        "n_tx_total": 10236,
+        "n_cons_ge10": 68,
+        "n_batch_ge10": 1,
+        "n_sweep_in": 2376,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9064461978515657,
+        "top_addr": "1PM46U2c5LhkcQXnHwfwQU6V1y4F4L7Ct4"
+      },
+      {
+        "cl": 308,
+        "ex_prob": 0.6,
+        "cluster_size": 1,
+        "vol_recv_btc": 6879.39243731,
+        "vol_spent_btc": 6942.57642214,
+        "n_tx_total": 5540,
+        "n_cons_ge10": 45,
+        "n_batch_ge10": 7,
+        "n_sweep_in": 4111,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9908990580746788,
+        "top_addr": "1FWQiwK27EnGXb6BiBMRLJvunJQZZPMcGd"
+      },
+      {
+        "cl": 30,
+        "ex_prob": 0.57,
+        "cluster_size": 4667,
+        "vol_recv_btc": 265.53984888,
+        "vol_spent_btc": 269.29138552,
+        "n_tx_total": 4683,
+        "n_cons_ge10": 19,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 1938,
+        "active_hours_frac": 0.95,
+        "io_balance_ratio": 0.9860688575954415,
+        "top_addr": "bc1qeghlksecl7dq5umnljjts852n8wtgglh972rfg"
+      },
+      {
+        "cl": 15995,
+        "ex_prob": 0.555,
+        "cluster_size": 1,
+        "vol_recv_btc": 9169.2684568,
+        "vol_spent_btc": 5193.50339768,
+        "n_tx_total": 3324,
+        "n_cons_ge10": 21,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 3323,
+        "active_hours_frac": 0.725,
+        "io_balance_ratio": 0.5664032438518536,
+        "top_addr": "bc1qlt5nm3kflne7rht4alsnzdzad878ld5rcu4na0"
+      },
+      {
+        "cl": 1065,
+        "ex_prob": 0.55,
+        "cluster_size": 2573,
+        "vol_recv_btc": 4274.22802785,
+        "vol_spent_btc": 4315.34576181,
+        "n_tx_total": 2686,
+        "n_cons_ge10": 404,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 237,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9904717405673761,
+        "top_addr": "32hK628jM4j1xLRQzJuvLsBhmBxKeVSdgN"
+      },
+      {
+        "cl": 55,
+        "ex_prob": 0.545,
+        "cluster_size": 5902,
+        "vol_recv_btc": 92.80343586,
+        "vol_spent_btc": 94.36253784,
+        "n_tx_total": 5362,
+        "n_cons_ge10": 41,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 1448,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9834775323376359,
+        "top_addr": "bc1q2ynrw2fqs3zqhn2ktgsh3wuaafa8z530qh0r48"
+      },
+      {
+        "cl": 1897,
+        "ex_prob": 0.54,
+        "cluster_size": 4149,
+        "vol_recv_btc": 165.40775975,
+        "vol_spent_btc": 179.23067043,
+        "n_tx_total": 4046,
+        "n_cons_ge10": 92,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 737,
+        "active_hours_frac": 0.9916666666666667,
+        "io_balance_ratio": 0.9228764215028774,
+        "top_addr": "bc1qsan5jpts0r5nj6m25avr95655z3uc3vs4ndpx8"
+      },
+      {
+        "cl": 3635,
+        "ex_prob": 0.535,
+        "cluster_size": 1294,
+        "vol_recv_btc": 102.79576492,
+        "vol_spent_btc": 102.60458866,
+        "n_tx_total": 2572,
+        "n_cons_ge10": 57,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 497,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9981402321374935,
+        "top_addr": "1Hd67uh36KLYo1VsrSvJtVYNpg8kWwxKaD"
+      },
+      {
+        "cl": 771,
+        "ex_prob": 0.515,
+        "cluster_size": 2327,
+        "vol_recv_btc": 34.51939637,
+        "vol_spent_btc": 35.66693946,
+        "n_tx_total": 2545,
+        "n_cons_ge10": 13,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 434,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9678261407518032,
+        "top_addr": "bc1qzxsk9s6ra2cpjzs0qpnz7gfxz2su6wqyjx5ryzgrlh626zfvz8qskgl3xp"
+      },
+      {
+        "cl": 573,
+        "ex_prob": 0.505,
+        "cluster_size": 7455,
+        "vol_recv_btc": 26398.777719,
+        "vol_spent_btc": 28662.86329276,
+        "n_tx_total": 9884,
+        "n_cons_ge10": 960,
+        "n_batch_ge10": 204,
+        "n_sweep_in": 2020,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9210097905908832,
+        "top_addr": "bc1quhruqrghgcca950rvhtrg7cpd7u8k6svpzgzmrjy8xyukacl5lkq0r8l2d"
+      },
+      {
+        "cl": 804,
+        "ex_prob": 0.505,
+        "cluster_size": 10126,
+        "vol_recv_btc": 74.58704787,
+        "vol_spent_btc": 75.98071027,
+        "n_tx_total": 19282,
+        "n_cons_ge10": 83,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 5894,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9816576813371767,
+        "top_addr": "bc1qqhdhmc577asm85hrh6m0v3wgn2u7ceuc23pns9"
+      },
+      {
+        "cl": 637,
+        "ex_prob": 0.5,
+        "cluster_size": 2952,
+        "vol_recv_btc": 72.55610474,
+        "vol_spent_btc": 72.47334961,
+        "n_tx_total": 6280,
+        "n_cons_ge10": 130,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 672,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9988594325688164,
+        "top_addr": "bc1qkhpjqv8hw8dx9azphvrfpmlkzvtltavcqjmra78t97wnseffpkuqx4upqv"
+      },
+      {
+        "cl": 1014,
+        "ex_prob": 0.485,
+        "cluster_size": 2550,
+        "vol_recv_btc": 4293.43153305,
+        "vol_spent_btc": 4296.2018802,
+        "n_tx_total": 2591,
+        "n_cons_ge10": 1076,
+        "n_batch_ge10": 0,
+        "n_sweep_in": 192,
+        "active_hours_frac": 1.0,
+        "io_balance_ratio": 0.9993551636475074,
+        "top_addr": "3N9FcSsyYotXWwfsMywT6wWjmhKGG9xANj"
+      }
+    ]
+  },
+  "exp4_flows_summary": {
+    "labeled_daily": [
+      {
+        "date": "2026-10-31",
+        "inflow_btc": 0.07566845000000001,
+        "outflow_btc": 0.0,
+        "netflow_btc": 0.07566845000000001,
+        "inter_exchange_btc": 0.0,
+        "deposits_count": 6,
+        "withdrawals_count": 0,
+        "inflow_mean_btc": 0.012611408333333336,
+        "whale_ratio_top10": 0.9999999999999998
+      },
+      {
+        "date": "2026-11-01",
+        "inflow_btc": 4877.067008259999,
+        "outflow_btc": 5296.7646202,
+        "netflow_btc": -419.69761194000057,
+        "inter_exchange_btc": 2.4471424300000004,
+        "deposits_count": 12487,
+        "withdrawals_count": 409,
+        "inflow_mean_btc": 0.3905715550780811,
+        "whale_ratio_top10": 0.5857011421254023
+      },
+      {
+        "date": "2026-11-02",
+        "inflow_btc": 5303.00867485,
+        "outflow_btc": 5624.87158714,
+        "netflow_btc": -321.86291229000017,
+        "inter_exchange_btc": 1.08409493,
+        "deposits_count": 14400,
+        "withdrawals_count": 453,
+        "inflow_mean_btc": 0.3682644913090278,
+        "whale_ratio_top10": 0.2648752226394824
+      },
+      {
+        "date": "2026-11-03",
+        "inflow_btc": 6121.640922459999,
+        "outflow_btc": 5201.07461992,
+        "netflow_btc": 920.566302539999,
+        "inter_exchange_btc": 15.32122389,
+        "deposits_count": 14579,
+        "withdrawals_count": 452,
+        "inflow_mean_btc": 0.41989443188558884,
+        "whale_ratio_top10": 0.34111348672683356
+      },
+      {
+        "date": "2026-11-04",
+        "inflow_btc": 6556.526309959999,
+        "outflow_btc": 6343.5527109800005,
+        "netflow_btc": 212.97359897999831,
+        "inter_exchange_btc": 68.60210854,
+        "deposits_count": 13870,
+        "withdrawals_count": 439,
+        "inflow_mean_btc": 0.47271278370295594,
+        "whale_ratio_top10": 0.5454917142125859
+      },
+      {
+        "date": "2026-11-05",
+        "inflow_btc": 8489.61454589,
+        "outflow_btc": 10033.28258707,
+        "netflow_btc": -1543.6680411800007,
+        "inter_exchange_btc": 1496.43731522,
+        "deposits_count": 13002,
+        "withdrawals_count": 484,
+        "inflow_mean_btc": 0.6529468194039378,
+        "whale_ratio_top10": 0.4415819715625255
+      }
+    ],
+    "per_exchange_top20": [
+      {
+        "ex": "kraken",
+        "inflow": 16855.89960521,
+        "outflow": 16726.05668253,
+        "netflow": 129.8429226799999,
+        "deposits_count": 14158,
+        "withdrawals_count": 219
+      },
+      {
+        "ex": "bybit",
+        "inflow": 7213.72275388,
+        "outflow": 7665.33519456,
+        "netflow": -451.61244067999996,
+        "deposits_count": 47346,
+        "withdrawals_count": 776
+      },
+      {
+        "ex": "cryptocom",
+        "inflow": 4722.53229034,
+        "outflow": 4262.9532443,
+        "netflow": 459.5790460400003,
+        "deposits_count": 767,
+        "withdrawals_count": 40
+      },
+      {
+        "ex": "bitfinex",
+        "inflow": 2114.04456028,
+        "outflow": 3389.52292579,
+        "netflow": -1275.47836551,
+        "deposits_count": 608,
+        "withdrawals_count": 321
+      },
+      {
+        "ex": "huobi",
+        "inflow": 254.39674937,
+        "outflow": 254.24519603,
+        "netflow": 0.15155334000002085,
+        "deposits_count": 1647,
+        "withdrawals_count": 620
+      },
+      {
+        "ex": "luno",
+        "inflow": 69.83085029,
+        "outflow": 84.47208194,
+        "netflow": -14.641231649999995,
+        "deposits_count": 2367,
+        "withdrawals_count": 14
+      },
+      {
+        "ex": "poloniex",
+        "inflow": 61.03880687,
+        "outflow": 60.548622630000004,
+        "netflow": 0.49018423999999783,
+        "deposits_count": 345,
+        "withdrawals_count": 223
+      },
+      {
+        "ex": "coinspot",
+        "inflow": 55.0196223,
+        "outflow": 55.00961582,
+        "netflow": 0.010006480000001261,
+        "deposits_count": 1076,
+        "withdrawals_count": 14
+      },
+      {
+        "ex": "bitstamp",
+        "inflow": 1.19570589,
+        "outflow": 0.0,
+        "netflow": 1.19570589,
+        "deposits_count": 1,
+        "withdrawals_count": 0
+      },
+      {
+        "ex": "coinmotion",
+        "inflow": 0.17060787,
+        "outflow": 0.1329766,
+        "netflow": 0.037631269999999994,
+        "deposits_count": 20,
+        "withdrawals_count": 8
+      },
+      {
+        "ex": "mercadobitcoin",
+        "inflow": 0.08155572999999999,
+        "outflow": 1.26952011,
+        "netflow": -1.18796438,
+        "deposits_count": 5,
+        "withdrawals_count": 1
+      },
+      {
+        "ex": "okx",
+        "inflow": 2.184e-05,
+        "outflow": 0.0,
+        "netflow": 2.184e-05,
+        "deposits_count": 4,
+        "withdrawals_count": 0
+      },
+      {
+        "ex": "bitmex",
+        "inflow": 0.0,
+        "outflow": 6.5e-05,
+        "netflow": -6.5e-05,
+        "deposits_count": 0,
+        "withdrawals_count": 1
+      }
+    ],
+    "coinmetrics_validation": {
+      "labeled_only": {
+        "label": "labeled_only",
+        "n_days": 5,
+        "sum_our_inflow_btc": 31347.857461419997,
+        "sum_cm_inflow_btc": 144838.65337829,
+        "inflow_coverage_pct": 21.64329530152809,
+        "outflow_coverage_pct": 20.362080767369502,
+        "netflow_sign_agreement_pct": 60.0,
+        "inflow_pearson_r": 0.44782258496929606,
+        "inflow_spearman_rho": 0.49999999999999994,
+        "outflow_pearson_r": -0.11754968793676358,
+        "netflow_pearson_r": 0.2449517151609977,
+        "netflow_spearman_rho": 0.39999999999999997
+      },
+      "labeled_plus_behavioral_candidates": {
+        "label": "labeled_plus_behavioral_candidates",
+        "n_days": 5,
+        "sum_our_inflow_btc": 71170.09419447,
+        "sum_cm_inflow_btc": 144838.65337829,
+        "inflow_coverage_pct": 49.13750061496896,
+        "outflow_coverage_pct": 43.176457926752725,
+        "netflow_sign_agreement_pct": 20.0,
+        "inflow_pearson_r": 0.5638593813210703,
+        "inflow_spearman_rho": 0.39999999999999997,
+        "outflow_pearson_r": -0.4293825862086974,
+        "netflow_pearson_r": -0.3637110603937179,
+        "netflow_spearman_rho": -0.49999999999999994
+      },
+      "cand_addresses_added": 30588,
+      "daily_comparison": [
+        {
+          "date": "2026-11-01",
+          "inflow_btc": 4877.067008259999,
+          "outflow_btc": 5296.7646202,
+          "netflow_btc": -419.69761194000057,
+          "FlowInExNtv": 21580.95300312,
+          "FlowOutExNtv": 38240.95299233,
+          "NetflowExNtv": -16659.99998921,
+          "PriceUSD": 78135.0802893045,
+          "inflow_plus_cand": 7857.87761976,
+          "outflow_plus_cand": 7244.53983225,
+          "netflow_plus_cand": 613.3377875100005
+        },
+        {
+          "date": "2026-11-02",
+          "inflow_btc": 5303.00867485,
+          "outflow_btc": 5624.87158714,
+          "netflow_btc": -321.86291229000017,
+          "FlowInExNtv": 30013.43210155,
+          "FlowOutExNtv": 33052.70579597,
+          "NetflowExNtv": -3039.273694420004,
+          "PriceUSD": 76680.7491297195,
+          "inflow_plus_cand": 14430.02153964,
+          "outflow_plus_cand": 9715.77583749,
+          "netflow_plus_cand": 4714.2457021499995
+        },
+        {
+          "date": "2026-11-03",
+          "inflow_btc": 6121.640922459999,
+          "outflow_btc": 5201.07461992,
+          "netflow_btc": 920.566302539999,
+          "FlowInExNtv": 36822.52614642,
+          "FlowOutExNtv": 30823.08442392,
+          "NetflowExNtv": 5999.4417225,
+          "PriceUSD": 77655.7376776739,
+          "inflow_plus_cand": 12699.102272319999,
+          "outflow_plus_cand": 18786.061004709998,
+          "netflow_plus_cand": -6086.95873239
+        },
+        {
+          "date": "2026-11-04",
+          "inflow_btc": 6556.526309959999,
+          "outflow_btc": 6343.5527109800005,
+          "netflow_btc": 212.97359897999831,
+          "FlowInExNtv": 22712.21360601,
+          "FlowOutExNtv": 25114.12373372,
+          "NetflowExNtv": -2401.9101277100017,
+          "PriceUSD": 80487.5875787084,
+          "inflow_plus_cand": 13278.979690099999,
+          "outflow_plus_cand": 13227.929859159422,
+          "netflow_plus_cand": 51.04983094057752
+        },
+        {
+          "date": "2026-11-05",
+          "inflow_btc": 8489.61454589,
+          "outflow_btc": 10033.28258707,
+          "netflow_btc": -1543.6680411800007,
+          "FlowInExNtv": 33709.52852119,
+          "FlowOutExNtv": 32377.31110132,
+          "NetflowExNtv": 1332.2174198699977,
+          "PriceUSD": 75803.1273068206,
+          "inflow_plus_cand": 22904.113072649998,
+          "outflow_plus_cand": 19938.851308622376,
+          "netflow_plus_cand": 2965.261764027622
+        }
+      ]
+    },
+    "hourly_price_analysis": {
+      "n_hours": 121,
+      "price_min_usd": 75718.01,
+      "price_max_usd": 80724.81,
+      "total_flow_vs_abs_ret_1h_spearman": 0.0849139682969787,
+      "total_flow_vs_volume_spearman": 0.34216908278011104,
+      "netflow_vs_ret_4h_fwd_spearman": -0.030869800839994573,
+      "netflow_lead_lag_ret1h": {
+        "-6": {
+          "pearson_r": 0.019033460172674935,
+          "spearman_rho": -0.006312633157105658
+        },
+        "-5": {
+          "pearson_r": 0.07521287804106895,
+          "spearman_rho": 0.0661130972975051
+        },
+        "-4": {
+          "pearson_r": 0.10999462107588695,
+          "spearman_rho": 0.07209009576046396
+        },
+        "-3": {
+          "pearson_r": -0.04737110560618094,
+          "spearman_rho": 0.007512261749549886
+        },
+        "-2": {
+          "pearson_r": -0.09489678567125112,
+          "spearman_rho": -0.04124768551488392
+        },
+        "-1": {
+          "pearson_r": 0.045886305106866435,
+          "spearman_rho": 0.13620390304882282
+        },
+        "0": {
+          "pearson_r": 0.013280060335373461,
+          "spearman_rho": -0.060371223411461845
+        },
+        "1": {
+          "pearson_r": -0.03748882960421723,
+          "spearman_rho": 0.017584554482950203
+        },
+        "2": {
+          "pearson_r": 0.0984057907978111,
+          "spearman_rho": 0.0598347813701752
+        },
+        "3": {
+          "pearson_r": -0.10877627375748479,
+          "spearman_rho": -0.25143981973493446
+        },
+        "4": {
+          "pearson_r": 0.10409958131589739,
+          "spearman_rho": 0.012423384135832995
+        },
+        "5": {
+          "pearson_r": 0.17475697161610176,
+          "spearman_rho": 0.12820512820512822
+        },
+        "6": {
+          "pearson_r": -0.00910714277632342,
+          "spearman_rho": -0.005531444803913833
+        }
+      },
+      "plus_cand_flow_vs_volume_spearman": 0.4730659802194824
+    }
+  }
+}

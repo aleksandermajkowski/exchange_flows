@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 *.parquet
 *.duckdb
+*.json.gz
+*.jsonl.gz
+.env
+we_cache*.json
+seeds_raw/
+docs/skrypt_*.txt
