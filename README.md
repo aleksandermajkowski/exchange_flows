@@ -22,6 +22,17 @@ Projekt stanowi bezpośrednie rozwinięcie pracy inżynierskiej (*„Analiza Ryn
 
 ---
 
+## Gdzie tu jest fizyka? (fizyka układów złożonych i ekonofizyka)
+
+Praca mieści się w nurcie **fizyki układów złożonych, sieci złożonych (*complex networks*), fizyki komputerowej oraz ekonofizyki**:
+
+1. **Gruboziarnienie (*coarse-graining*) i równanie bilansu strumienia:** na poziomie mikroskopowym sieć Bitcoina jest skrajnie efemeryczna (~89% adresów w oknie godzinnym pojawia się jednorazowo). Klastrowanie adresów w spójne podmioty (giełdy) pełni rolę fizycznego *coarse-grainingu* — redukcji stopni swobody do makroskopowych węzłów, dla których obowiązuje równanie ciągłości $\Delta S(t) = J_{\text{in}}(t) - J_{\text{out}}(t)$. Wynik z Etapu 2 (wzrost pokrycia wolumenu przy jednoczesnym załamaniu znaku *netflow* po dodaniu niescalonych kandydatów ML) bezpośrednio ilustruje wrażliwość pomiaru strumienia na poprawność wyznaczenia granicy podukładu (odróżnienie strumieni wewnętrznych od brzegowych).
+2. **Przejście perkolacyjne w rekonstrukcji sieci:** w ablacji heurystyk reszty (Eksperyment 2) przekroczenie krytycznej gęstości fałszywych krawędzi wywołuje gwałtowną fałszywą perkolację — pojawienie się gigantycznej składowej spójnej (skok rozmiaru największego klastra z `40 104` przez `64 003` i `111 923` aż do `473 387` przy naiwnej `H2`, zlewającej 7 giełd w jeden superklaster). Dobór progu pewności modelu `H4` (`p >= 0,99`, `FPR = 0,035%`) oraz filtr CoinJoin utrzymują graf ściśle poniżej progu fałszywej perkolacji.
+3. **Topologia dynamicznych grafów dwudzielnych bez artefaktów projekcji:** zastąpienie jednodzielnej projekcji *adres → adres* wiernym grafem dwudzielnym *adres–transakcja* eliminuje sztuczne kliki kombinatoryczne (3,08× mniej krawędzi globalnie, 258× mniej w największej transakcji), które w fizyce sieci zniekształcają rozkłady stopni, klasteryzację i strukturę rdzeń–peryferia.
+4. **Ekonofizyka — sprzężenie dynamiki sieci z obserwowalną cenową:** w Etapie 3 (na wielomiesięcznych szeregach z lokalnego węzła) zrekonstruowane strumienie zostaną zestawione z ceną i zmiennością BTC metodami analizy szeregów czasowych i teorii informacji (korelacje *lead-lag*, reżimy hossa/bessa, testy przyczynowości Grangera oraz entropia transferu — *Transfer Entropy*).
+
+---
+
 ## Najważniejsze wyniki — Etap 2 (5 pełnych dni: `2026-11-01..2026-11-05`)
 
 Pełny raport: [`docs/etap2_raport_20261126.md`](docs/etap2_raport_20261126.md)  
