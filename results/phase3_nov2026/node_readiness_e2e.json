@@ -1,0 +1,24 @@
+{
+  "test1_core_rpc_v3": {
+    "txs_verified": 250,
+    "max_sat_drift": 0,
+    "verbosity2_fail_loud": true,
+    "p0_nullout_parity_ok": true,
+    "gap_guard_ok": true
+  },
+  "test2_incremental_equivalence": {
+    "blocks": 140,
+    "unique_addrs": 676838,
+    "clusters_exact_match": 418777,
+    "bijection_100pct": true,
+    "checkpoint_roundtrip_ok": true,
+    "max_flow_diff_btc": 1.127773430198431e-10,
+    "batch_sec": 13.85,
+    "streaming_with_ckpt_sec": 7.87,
+    "labeled_exchanges_day3": 33,
+    "total_inflow_day3_btc": 26257.2221
+  },
+  "test3_dry_run": {
+    "dry_run_ok": true
+  }
+}

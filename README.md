@@ -33,32 +33,51 @@ Praca mieści się w nurcie **fizyki układów złożonych, sieci złożonych (*
 
 ---
 
-## Najważniejsze wyniki — Etap 2 (5 pełnych dni: `2026-11-01..2026-11-05`)
+## Najważniejsze wyniki — Etapy 1 → 2 → 3 (100% gotowości do węzła `bitcoind`)
 
-Pełny raport: [`docs/etap2_raport_20261126.md`](docs/etap2_raport_20261126.md)  
-Przegląd publikacji: [`research/przeglad_publikacji_etap2.md`](research/przeglad_publikacji_etap2.md)
+- **Raport Etapu 3 (14 dni + fizyka + gotowość produkcyjna):** [`docs/etap3_raport_gotowosci.md`](docs/etap3_raport_gotowosci.md)
+- **Prosty skrypt słowny (PDF, 11 str. z wykresami):** [`docs/skrypt_etap3_gotowosc_do_noda.pdf`](docs/skrypt_etap3_gotowosc_do_noda.pdf)
+- **Raport Etapu 2:** [`docs/etap2_raport_20261126.md`](docs/etap2_raport_20261126.md) | **Przegląd publikacji:** [`research/przeglad_publikacji_etap2.md`](research/przeglad_publikacji_etap2.md)
 
-| Metryka | Etap 1 (1 dzień: `3.11.2026`) | Etap 2 (5 pełnych dni: `1–5.11.2026`) |
-|---|---:|---:|
-| Bloki / Transakcje | 140 / 619 tys. | **691 / 2,74 mln** (691 coinbase) |
-| Unikalne adresy / Wolumen wyjść | 676 tys. / — | **2,63 mln / 5,50 mln BTC** |
-| Krawędzie: graf dwudzielny vs projekcja | 1,98 mln vs 5,29 mln (2,67×) | **9,17 mln vs 28,28 mln (3,08×)** |
-| Darmowe ziarna / Liczba giełd | 50 / 7 giełd | **146 / 13 giełd** (0 PLN) |
-| Zidentyfikowane adresy giełdowe | 8 508 | **66 851** (456× więcej niż ziaren) |
-| Pokrycie (recall, nieobciążona próba 20k z 3.11) | 72,3% adr. / 94,7% BTC | **97,6% adr. (81/83) / 100,0% BTC** |
-| Precyzja (WE) / Konflikty etykiet | 100,0% / 0 | **100,0% (2 468/2 468) / 0** |
-| Model reszty `H4` RF (`p >= 0,99`, dni 1–3 → 4–5) | — | **ROC-AUC = 0,966**, Prec **99,85%**, **FPR = 0,035%** |
-| Walidacja depozytów `H7` (*forward-in-time*) | — | **37/37 (100,0%)** spójności powtórnych sweepów |
-| Klasyfikator behawioralny (bez ziaren, 29 cech) | — | **ROC-AUC = 0,931**, **F1 = 0,724** (GroupKFold AUC **0,846**) |
-| Walidacja zewnętrzna (Coin Metrics Community API) | — | **21,6%** (13 giełd) → **49,1%** (+10 kandydatów ML) |
+| Metryka | Etap 1 (1 dzień: `3.11`) | Etap 2 (5 dni: `1–5.11`) | Etap 3 (14 dni: `1–14.11.2026`) |
+|---|---:|---:|---:|
+| Bloki / Transakcje | 140 / 619 tys. | 691 / 2,74 mln | **1 820 / 7,11 mln** (1 820 coinbase) |
+| Unikalne adresy / Wolumen wyjść | 676 tys. / — | 2,63 mln / 5,50 mln BTC | **6,20 mln / 14,63 mln BTC** |
+| Aktywne ziarna / Giełdy (0 PLN) | 50 / 7 giełd | 146 / 13 giełd | **438 / 43 giełdy** (DefiLlama PoR + YAML fix) |
+| Zidentyfikowane adresy (H1 + H7) | 8 508 | 66 851 | **211 889** (0 konfliktów) |
+| Recall Dnia 3 (próba losowa 20k) / Precyzja | 72,3% / 100,0% | 97,6% / 100,0% | **97,6% adr. (100,0% BTC) / 100,0%** |
+| Pokrycie Inflow vs Coin Metrics | — | 21,6% | **63,7%** (**r = 0,907**, `p = 7,4e-6`) |
+| Netflow vs Coin Metrics (r / zgodność znaku) | — | 0,21 (14d) / 64% | **r = 0,825 (`p = 0,00028`) / 71% (10/14)** |
+| Model reszty `H4` RF (`p >= 0,99`, OOT bezwyciekowy) | — | ROC-AUC 0,966 | **ROC-AUC 0,9888**, Prec **99,97%**, FPR **0,008%** |
+| Przejście perkolacyjne (Tydzień 2 OOT) | — | — | Szczyt podatności **χ = 5 271** (`p = 0,85`), skok do 26,3% sieci |
+| Walidacja depozytów `H7` (*forward-in-time*) | — | 37/37 (100%) | **4 637 / 4 643 (99,87%)** (Tydz. 1 → Tydz. 2) |
+| Ekonofizyka 1h (`335h`, Granger 72-FDR + TE) | — | eksploracja 121h | **TE `vol → inflow` `z = +8,31, q = 0,017`**; stres **1,50×** (`p = 1,3e-5`) |
+| Pakiet produkcyjny `exflow/` + parzystość `bitcoind` | prototyp | skrypt batch | **0 sat dryfu**, **100,0% bijekcji** streaming/rolling (`<6 GiB RAM`) |
 
-### Wybrane wykresy z Etapu 2
+### Wybrane wykresy z Etapu 3
 
-![Skalowanie okna 1–5 dni](results/phase2_nov2026/png/fig1_window_scaling.png)
+![Walidacja Coin Metrics przed i po naprawie ziaren](results/phase3_nov2026/png/fig1_seed_fix_and_coinmetrics.png)
 
-![Ablacja metod z 3 publikacji](results/phase2_nov2026/png/fig2_ablation_methods.png)
+![Przejście fazowe perkolacji dla progu H4](results/phase3_nov2026/png/fig3_percolation_phase_transition.png)
 
-![Walidacja Coin Metrics](results/phase2_nov2026/png/fig4_coinmetrics_validation.png)
+![Ekonofizyka godzinowa — CCF, Transfer Entropy i reżimy](results/phase3_nov2026/png/fig5_econophysics_granger_te.png)
+
+![Szereg godzinowy i budżet wieloletni bitcoind](results/phase3_nov2026/png/fig6_hourly_price_and_multiyear_budget.png)
+
+---
+
+## Uruchomienie produkcyjne (po włączeniu węzła `bitcoind`)
+
+```bash
+# Test gotowości bez uruchamiania bitcoind (parzystość getblock(h,3), streaming vs batch, dry-run)
+python scripts/test_node_readiness.py
+python scripts/run_historical_from_node.py --dry-run
+
+# Pełny przebieg 2022–2026 (245 097 bloków + 2 000 burn-in; ~228 GB Parquet, ~13,7 h CPU, <6 GiB RAM)
+export BTC_RPC_URL="http://127.0.0.1:8332"
+export BTC_COOKIE_FILE="/mnt/dysk4tb/.bitcoin/.cookie"
+python scripts/run_historical_from_node.py --height-lo 730765 --height-hi 975861 --burnin-blocks 2000
+```
 
 ---
 
@@ -66,10 +85,31 @@ Przegląd publikacji: [`research/przeglad_publikacji_etap2.md`](research/przegla
 
 ```text
 exchange_flows/
+├── exflow/                              # Produkcyjny pakiet modułowy (gotowy pod bitcoind)
+│   ├── schema.py                        # Kanoniczny schemat Parquet (int64 sat) + twarde asercje
+│   ├── seeds.py                         # Ścisły parser YAML + Bitfinex PoR + DefiLlama PoR (56 giełd)
+│   ├── heuristics.py                    # CoinJoin, H1, GuardedUnionFind, bezwyciekowy H4 RF, H7
+│   ├── incremental.py                   # Streamingowy silnik IncrementalH1 + walidowane checkpointy
+│   ├── flows.py                         # Przepływy batch/streaming + walidacja Coin Metrics
+│   ├── physics.py                       # Perkolacja P_inf/chi, równanie ciągłości, coarse-graining
+│   ├── econophysics.py                  # ADF/KPSS, CCF, Granger (72-test BH-FDR), Transfer Entropy
+│   ├── cli.py                           # CLI: preflight, ingest-rpc, run-streaming, run-rolling
+│   └── sources/
+│       ├── core_rpc.py                  # Adapter Bitcoin Core JSON-RPC (getblock verbosity=3)
+│       └── public_api.py                # Fallback publicznego API (identyczny schemat kanoniczny)
+├── scripts/
+│   ├── run_historical_from_node.py      # Jednokomendowy runner 2022–2026 (--dry-run OK)
+│   ├── test_node_readiness.py           # Testy E2E parzystości Core v3 i streaming == batch
+│   ├── fetch_defillama_por_seeds.py     # Pobieracz otwartej bazy CEX PoR z DefiLlama
+│   ├── run_phase3.py                    # Orkiestrator eksperymentów Etapu 3 (14 dni, Exps A–F)
+│   ├── plot_phase3.py                   # Wykresy publikacyjne Etapu 3 (fig1..fig6)
+│   └── build_pdf_script.py              # Generator prostego skryptu słownego HTML/PDF
 ├── docs/
 │   ├── SPEC.md                          # Specyfikacja architektury pipeline'u
 │   ├── SPOTKANIA.md                     # Dziennik spotkań z promotorem i kamieni milowych
-│   ├── etap2_raport_20261126.md         # Raport techniczny Etapu 2 (tabele + wykresy + plan)
+│   ├── etap3_raport_gotowosci.md        # Raport techniczny Etapu 3 (14 dni + gotowość pod node)
+│   ├── skrypt_etap3_gotowosc_do_noda.pdf # Prosty skrypt słowny w PDF (11 str. z wykresami)
+│   ├── etap2_raport_20261126.md         # Raport techniczny Etapu 2
 │   └── spotkanie_20261112/              # Materiały ze spotkania po Etapie 1
 ├── research/
 │   ├── przeglad_publikacji_etap2.md     # Synteza 3 publikacji bazowych + Victor 2020 + ML
@@ -77,14 +117,11 @@ exchange_flows/
 │   ├── zrodla_adresow.md                # Otwarte źródła etykiet (PoR, GraphSense, WE)
 │   └── dostawcy_i_ceny.md               # Porównanie płatnych dostawców vs podejście własne
 ├── proto/                               # Prototyp Etapu 1 (1 dzień: 2026-11-03)
-├── phase2/                              # Pipeline Etapu 2 (5 dni: 2026-11-01..05)
-│   ├── fetch_blocks_fast.py             # Lekki pobieracz skompresowanych bloków
-│   ├── fetch_reference_and_seeds.py     # Coin Metrics Community, Binance 1h, darmowe ziarna
-│   ├── run_phase2.py                    # Eksperymenty 0–4 (skalowanie, ablacja, H4, H7, ML, przepływy)
-│   └── plot_phase2.py                   # Generowanie wykresów fig1..fig5
+├── phase2/                              # Skrypty badawcze Etapu 2 (5 dni: 2026-11-01..05)
 └── results/
     ├── day_20261103/                    # Wyniki zagregowane Etapu 1
-    └── phase2_nov2026/                  # Wyniki zagregowane (JSON/CSV) i wykresy PNG Etapu 2
+    ├── phase2_nov2026/                  # Wyniki zagregowane i wykresy Etapu 2
+    └── phase3_nov2026/                  # Wyniki zagregowane i 6 wykresów Etapu 3 (14 dni)
 ```
 
 > **Uwaga o danych:** Surowe bloki Bitcoina oraz zewnętrzne cache adresowe przechowywane są poza repozytorium Git (katalog roboczy poza projektem) — w repozytorium publikowane są wyłącznie kod, dokumentacja oraz zagregowane metryki i wykresy.

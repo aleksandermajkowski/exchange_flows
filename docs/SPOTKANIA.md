@@ -42,3 +42,17 @@ Wykonano pełny kolejny etap badań przy zachowaniu lekkiego obciążenia maszyn
   4. **Walidacja zewnętrzna Coin Metrics + cena 1h Binance:** 13 giełd pokrywa **21,6%** globalnego napływu Coin Metrics (zgodność znaku netflow 60%, Spearman napływu 0,50). Dodanie 10 kandydatów ML podnosi pokrycie do **49,1%** i korelację 1h z wolumenem Binance z **0,34 → 0,47**, ale psuje znak netflow (60% → 20%), bo bez scalenia gorących i chłodnych portfeli jednej giełdy (Proof of Reserves) wewnętrzne rebalansowania liczą się jako przepływ zewnętrzny.
 
 Szczegóły: `docs/etap2_raport_20261126.md`, `research/przeglad_publikacji_etap2.md`.
+
+## 2026-12-17 — Etap 3 (14 pełnych dni, pakiet produkcyjny `exflow/`, 100% gotowości do `bitcoind`)
+
+Wykonano kompletny Etap 3 (nadal bez uruchamiania `bitcoind`, 0 GPU, 0 PLN), doprowadzając projekt do momentu, w którym jedynym pozostałym krokiem jest włączenie węzła BTC i puszczenie wieloletniego przebiegu `2022–2026`:
+- **Dane 14-dniowe:** rozszerzono zbiór do **1 820 kolejnych bloków** (`974042..975861`, 14 pełnych dni `1–14.11.2026`, `7,11 mln` transakcji, `6,20 mln` adresów, `31,4 mln` wierszy I/O, `1,1 GB` Parquet na `/mnt/dysk8tb`) + 22 dni Coin Metrics i 385 świec 1h Binance.
+- **Naprawa błędu YAML + DefiLlama PoR (56 giełd, 0 PLN):** wykryto i usunięto cichy błąd parsera regex z Etapu 2 (apostrofy odcinały Binance, OKX, Deribit i część Bybit/Bitfinex/Crypto.com) oraz zintegrowano otwartą bazę DefiLlama Proof of Reserves (`1 392` adresy BTC dla 56 giełd). Efekt na 14 dniach: **43 aktywne giełdy**, `211 889` adresów, **0 konfliktów**, pokrycie Coin Metrics skoczyło **21,7% → 63,7%** (`r = 0,907, p = 7,4e-6`), Netflow **`r = 0,825` (`p = 0,00028`, znak 10/14)**. Potwierdzono poza próbą 2 ślepych kandydatów ML z Etapu 2 (**Gate.io** i **Bitget**).
+- **Fizyka układów złożonych i ekonofizyka:**
+  - *Krzywa nasycenia burn-in (`W = 1..14d`):* recall wysyca się przy `97,6%` (`100,0%` BTC) już od 5 dni przy `100,0%` precyzji → uzasadnione okno burn-in `2 000` bloków (~14 dni).
+  - *Bezwyciekowe przejście perkolacyjne (`H4 RF`, Tydz. 1 → Tydz. 2):* OOT `ROC-AUC = 0,9888`, `p >= 0,99` daje `99,97%` precyzji; szczyt podatności $\chi(p) = 5\,271$ przy `p = 0,85`, poniżej którego gigantyczna składowa wybucha 12× (`26,3%` sieci).
+  - *Równanie ciągłości i coarse-graining:* rozbicie klastrów pompuje sztuczne rebalansowanie `+235 tys. BTC (+107%)`, niepełna granica psuje Netflow (`r: 0,825 → 0,243`), a coarse-graining przesuwa wykładnik potęgowy stopni `α: 2,79 → 2,52`.
+  - *Ekonofizyka (`335h`):* istotny statystycznie przepływ informacji zmienność → napływy w nieliniowej Transfer Entropy (`effTE = +0,110 bits, z = +8,31, FDR q = 0,017`) i Grangerze (`log_volume → total_flow q_72 = 0,00053`, `|ret| → whale_ratio q_72 = 0,00365`); w stresie rynkowym napływ jest `1,50×` wyższy (`p = 1,3e-5`).
+- **Pakiet produkcyjny `exflow/` + niezależny audyt kodu + testy E2E:** zbudowano modułowy pakiet (`core_rpc.py`, `incremental.py`, tryb `run-rolling` `< 6 GiB RAM`, `flows.py`, `physics.py`, `econophysics.py`, `scripts/run_historical_from_node.py`). Testy E2E potwierdziły **0 satoshi dryfu** dla `getblock(hash, 3)` i **100,0000% bijekcji** klastrów streaming vs batch. Budżet 4,6 roku (`2022–2026`, `245 097` bloków): **`~228 GB` Parquet**, **`~13,7 h` CPU (0 GPU)**.
+
+Szczegóły: `docs/etap3_raport_gotowosci.md` oraz prosty skrypt słowny PDF: `docs/skrypt_etap3_gotowosc_do_noda.pdf`.
