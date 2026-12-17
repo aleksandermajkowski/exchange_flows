@@ -6,7 +6,7 @@
 <style>
   @page {
     size: A4;
-    margin: 16mm 16mm 17mm 16mm;
+    margin: 14.5mm 15mm 15.5mm 15mm;
     @bottom-left {
       content: "Praca magisterska E2E — wytłumaczone po ludzku (Aleksander Majkowski)";
       font-size: 8.3pt;
@@ -22,8 +22,8 @@
   }
   body {
     font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
-    font-size: 10.1pt;
-    line-height: 1.56;
+    font-size: 9.75pt;
+    line-height: 1.50;
     color: #1F2937;
     margin: 0;
   }
@@ -167,6 +167,12 @@
     width: 100%;
     font-size: 8.9pt;
     margin: 2.2mm 0 3.2mm;
+    break-inside: avoid;
+  }
+  table.allow-break {
+    break-inside: auto;
+  }
+  table.allow-break tr {
     break-inside: avoid;
   }
   th, td {
@@ -315,36 +321,106 @@ Firmy analityczne jak <b>Glassnode</b> czy <b>CryptoQuant</b> sprzedają gotowe 
   <div class="cap"><b>Co to daje w praktyce?</b> Na 5 dniach prawdziwego Bitcoina stary graf generował <b>28,3 mln</b> krawędzi, a nasz graf dwudzielny tylko <b>9,2 mln</b> (ponad <b>3× mniej</b>!). Dla jednej gigantycznej transakcji giełdowej różnica była wręcz absurdalna: <b>268 086</b> sztucznych strzałek vs tylko <b>1 037</b> prawdziwych krawędzi (<b>258× mniej</b>!). I żadna informacja o kwotach nie ginie.</div>
 </div>
 
-<h2><span class="num">4</span> Jak detektyw zgaduje, który adres należy do giełdy? (5 narzędzi z nauki)</h2>
+<h2><span class="num">4</span> Jak detektyw zgaduje, który adres należy do giełdy? (pełna lista H1–H7)</h2>
 
-<p>To jest <b>serce całej magisterki</b>. Skoro na adresach nie ma napisu „Binance”, to skąd wiemy, czyje one są? Korzystamy z pięciu logicznych kroków opartych na najważniejszych pracach naukowych w tej dziedzinie (Meiklejohn 2013, Victor 2020, Kappos 2022, Möser &amp; Narayanan 2022, Schnoering 2023). Każdy krok da się zrozumieć w 15 sekund:</p>
+<p>To jest <b>serce całej magisterki</b>. Skoro na adresach nie ma napisu „Binance”, to skąd wiemy, czyje one są? W literaturze naukowej (Meiklejohn 2013, Harrigan &amp; Fretter 2016, Victor 2020, Kappos 2022, Möser &amp; Narayanan 2022, Schnoering 2023) wypracowano cały zestaw siedmiu metod zwanych <b>heurystykami H1–H7</b>. Poniżej masz <b>wszystkie siedem po kolei</b> — bez żadnej dziury w numeracji, każdą wytłumaczoną na prostym przykładzie, z jasną informacją, <b>których używamy w produkcji, a które odrzuciliśmy i dlaczego</b>.</p>
 
-<h3>Krok 1: Ziarna — czyli garstka kont, o których WIEMY na pewno (za 0 zł)</h3>
-<p>Giełdy po upadku FTX (2022) zaczęły publikować tzw. <b>Proof of Reserves</b> (Dowód Rezerw) — same podają publicznie swoje główne adresy, żeby klienci widzieli, że giełda naprawdę ma ich Bitcoiny. Do tego istnieją darmowe, otwarte katalogi naukowe (<b>GraphSense TagPacks</b>, <b>DefiLlama Proof of Reserves</b> dla 56 giełd, oficjalna lista <b>Bitfinex</b> oraz archiwalny <b>WalletExplorer</b>). To daje nam kilkaset „ziaren” — pojedynczych znanych adresów. Ale giełda ma ich dziesiątki tysięcy! Jak z 400 ziaren zrobić 211 tysięcy rozpoznanych adresów?</p>
+<h3>Punkt startowy: Ziarna — garstka kont, o których WIEMY na pewno (za 0 zł)</h3>
+<p>Giełdy po upadku FTX (2022) zaczęły publikować tzw. <b>Proof of Reserves</b> (Dowód Rezerw) — same podają publicznie swoje główne adresy, żeby klienci widzieli, że giełda naprawdę ma ich Bitcoiny. Do tego istnieją darmowe, otwarte katalogi naukowe (<b>GraphSense TagPacks</b> na licencji MIT, <b>DefiLlama Proof of Reserves</b> dla 56 giełd, oficjalna lista <b>Bitfinex</b> oraz archiwalny <b>WalletExplorer</b>). To daje nam kilkaset „ziaren” — pojedynczych znanych adresów. Ale giełda ma ich dziesiątki tysięcy! Jak z 438 ziaren zrobić ponad 211 tysięcy rozpoznanych adresów? Przez heurystyki H1–H7:</p>
 
-<h3>Krok 2: Heurystyka H1 (Wspólne wejścia) — analogia pęku kluczy</h3>
+<h3>H1 — Wspólne wejścia (Common-Input-Ownership / co-spend; Meiklejohn i in. 2013)</h3>
 <div class="box-analogy">
-  <span class="tag">Po ludzku: jeśli otwierasz 5 sejfów w jednym ruchu, masz klucze do wszystkich 5</span>
-  Żeby wysłać pieniądze z jakiegoś adresu Bitcoina, musisz podpisać się jego tajnym kluczem prywatnym. Jeśli więc widzisz <b>jedną transakcję</b>, która naraz pobiera pieniądze z adresów A, B, C, D i E, to prawie na pewno wszystkie pięć należy do <b>tego samego właściciela</b> (np. giełda zbiera drobne ze swoich skrzynek, żeby zrobić wypłatę). Sklejamy je razem w jeden <b>klaster</b> (grupę jednego właściciela). Jeśli choć jeden z tych pięciu adresów był naszym „ziarnem” z naklejką „OKX”, to cała grupa tysięcy sklejonych z nim adresów dostaje etykietę „OKX”!
+  <span class="tag">Analogia: pęk kluczy — otwierasz 5 sejfów naraz, więc wszystkie 5 są Twoje</span>
+  Żeby wydać pieniądze z adresu Bitcoina, musisz podpisać się jego tajnym kluczem prywatnym. Jeśli więc widzisz <b>jedną transakcję</b>, która naraz pobiera środki z adresów A, B, C, D i E, to prawie na pewno wszystkie pięć należy do <b>tego samego właściciela</b> (np. giełda zbiera drobne ze swoich skrzynek, żeby zrobić wypłatę). Sklejamy je w jeden <b>klaster</b> (strukturą Union-Find). Harrigan i Fretter (2016) pokazali, że sama H1 łączy ponad 69% adresów w sieci! Jeśli choć jeden klocek w klastrze ma nasze ziarno „OKX”, to cały klaster tysięcy adresów dostaje etykietę „OKX”. <b>Status: nasz główny, najbezpieczniejszy fundament!</b>
 </div>
 
-<h3>Krok 3: Filtr CoinJoin — dlaczego wyrzucamy „zrzutki obcych ludzi”</h3>
-<p>Jest jeden wyjątek od zasady „pęku kluczy”: transakcje prywatnościowe zwane <b>CoinJoin</b> (np. Wasabi, Whirlpool). Kilkanaście zupełnie obcych osób umawia się przez program, wrzuca pieniądze do jednego wspólnego przelewu i każda dostaje z powrotem identyczną, równą kwotę, żeby zmylić śledzących. Gdybyśmy takie transakcje wrzucili do H1, skleilibyśmy ze sobą obcych ludzi! Dlatego <b>przed klastrowaniem wyrzucamy transakcje CoinJoin</b> (w naszym 14-dniowym zbiorze było ich 5 355, czyli zaledwie <b>0,075%</b> wszystkich przelewów). Kluczowy drobiazg, który poprawiliśmy względem prostszych prac: wymagamy co najmniej 3 <i>różnych adresów</i> na wejściu, dzięki czemu <b>nie blokujemy przypadkiem zwykłych wypłat giełdowych</b> (gdzie jeden gorący portfel giełdy wypłaca naraz wielu klientom podobne kwoty!).</p>
+<h3>H6 — Filtr CoinJoin przed H1 (Kappos i in. 2022; Schnoering &amp; Vazirgiannis 2023)</h3>
+<p>Dlaczego wspominamy o <b>H6</b> od razu po H1? Bo H6 to <b>obowiązkowa tarcza ochronna dla H1</b>! Istnieje jeden wyjątek od zasady „pęku kluczy”: transakcje prywatnościowe zwane <b>CoinJoin</b> (np. Whirlpool 5×5, Wasabi, JoinMarket). Kilkanaście obcych osób umawia się specjalnym programem, wrzuca pieniądze do jednego przelewu i każda dostaje identyczną, równą kwotę z powrotem, żeby zmylić detektywów. Kappos i in. (2022) udowodnili na danych Chainalysis, że fałszywe klastry H1 biorą się niemal wyłącznie z CoinJoinów! Dlatego <b>przed uruchomieniem H1 wycinamy transakcje CoinJoin</b> (w naszym 14-dniowym zbiorze było ich 5 355, czyli <b>0,075%</b> wszystkich przelewów). Ważna poprawka, którą wprowadziliśmy: wymagamy co najmniej 3 <i>różnych adresów</i> na wejściu, dzięki czemu <b>nie blokujemy przypadkiem zwykłych zbiorczych wypłat giełdowych</b> (gdzie jeden gorący portfel giełdy wysyła naraz wielu klientom podobne kwoty!). <b>Status: zawsze włączona przed H1!</b></p>
 
-<h3>Krok 4: Heurystyka reszty — katastrofa starej metody H2 i nasz inteligentny model H4</h3>
-<p>Pamiętasz płacenie banknotem 100 zł za kawę za 20 zł? Jeśli transakcja ma <b>dwa wyjścia</b> — jedno to płatność dla odbiorcy, a drugie to <b>reszta wracająca do nadawcy</b> — to gdybyśmy zgadli, które to reszta, moglibyśmy dokleić jeszcze więcej adresów do klastra nadawcy!</p>
-<ul>
-  <li><b>Stara, prosta metoda H2 (Meiklejohn 2013):</b> „jeśli jeden z dwóch adresów pojawia się pierwszy raz w historii, a drugi już kiedyś istniał, to ten nowy jest resztą”. Sprawdziliśmy ją na dzisiejszym Bitcoinie — <b>to była kompletna katastrofa!</b> Dziś prawie każdy odbiorca też używa świeżych adresów. Naiwna H2 popełniała tyle pomyłek, że w 5 dni skleiła pół sieci w jednego gigantycznego potwora (<b>473 tys. adresów, 7 różnych giełd wrzuconych do jednego worka</b>!), niszcząc cały pomiar (czułość spadła do <b>0%</b>).</li>
-  <li><b>Nasz mądry model H4 (Möser &amp; Narayanan 2022):</b> zamiast zgadywać jedną głupią regułką, wytrenowaliśmy algorytm uczenia maszynowego (<b>Las Losowy / Random Forest</b>). Skąd wziął przykłady do nauki bez ręcznego klikania? Z samego blockchaina (<i>self-supervised</i>)! Jeśli jakieś wyjście w przyszłości zostało wspólnie wydane z nadawcą w H1, to wiemy z pewnością, że było jego resztą. Model patrzy na 25 cech (np. okrągła kwota płatności vs nieokrągła reszta, zgodność typu adresu, liczba zer na końcu kwoty). W teście ściśle bez wycieku danych (uczony na Tygodniu 1, testowany na osobnym Tygodniu 2) osiągnął <b>ROC-AUC = 0,9888</b>! A my każemy mu łączyć adresy <b>TYLKO wtedy, gdy ma ≥ 99% pewności</b> (wtedy jego precyzja to <b>99,97%</b>, a fałszywy alarm zdarza się rzadziej niż 1 raz na 10 000 transakcji!), i dodajemy twardy bezpiecznik <b>cannot-link</b> („nigdy nie sklejaj dwóch różnych giełd!”).</li>
-</ul>
+<h3>H2 — Jednorazowa reszta (One-Time Change; Meiklejohn i in. 2013)</h3>
+<p>Pamiętasz płacenie banknotem 100 zł za kawę za 20 zł? W transakcji z dwoma wyjściami jedno to płatność dla odbiorcy, a drugie to <b>reszta wracająca do nadawcy</b>. Prosta reguła <b>H2</b> mówi: „jeśli jeden z dwóch adresów pojawia się pierwszy raz w historii, a drugi już kiedyś istniał, to ten świeży jest resztą nadawcy”. Już sami autorzy w 2013 roku ostrzegali, że H2 robi <b>13% fałszywych połączeń</b> i nawet po filtracji skleiła superklaster 1,6 mln kluczy. Sprawdziliśmy ją w Etapie 2 na dzisiejszym Bitcoinie (2026) — <b>to była kompletna katastrofa!</b> Dziś prawie każdy odbiorca też używa świeżych adresów. Naiwna H2 w 5 dni skleiła pół sieci w jednego potwora (<b>473 387 adresów, 7 różnych giełd wrzuconych do jednego worka</b>!), niszcząc cały pomiar (czułość spadła do <b>0%</b>). <b>Status: odrzucona — służy jako dowód, dlaczego naiwne łączenie reszty psuje sieć!</b></p>
 
-<h3>Krok 5: Adresy depozytowe H7 (Victor 2020) — analogia „skrzynki i odkurzacza”</h3>
-<p>Gdy wpłacasz Bitcoiny na giełdę (np. Kraken albo Bybit), giełda daje Ci Twój osobisty adres wpłat („skrzynkę pocztową”). Ta skrzynka często nie uczestniczy w zbiorczych wypłatach, więc samo H1 jej nie złapie. Ale co jakiś czas giełda włącza „odkurzacz” (<i>sweep</i>): robi prosty przelew z jednym wyjściem, który zgarnia <b>wszystko</b> ze skrzynki do głównego, <b>gorącego portfela giełdy</b>. Gdy widzimy mały adres, który opróżnia się jednym ruchem prosto do gorącego portfela znanej giełdy, dopisujemy go jako jej <b>adres depozytowy</b>! Jak sprawdziliśmy, czy nie zgadujemy bzdur? Przetestowaliśmy to <b>w przód w czasie</b>: adresy depozytowe wykryte w Tygodniu 1 obserwowaliśmy w Tygodniu 2. Na <b>4 643</b> powtórnych opróżnień aż <b>4 637 (99,87%)</b> trafiło dokładnie do tej samej giełdy!</p>
+<h3>H3 — Wielosygnałowa reszta wg wzorca portfela (Threshold Vote; Möser &amp; Narayanan 2022)</h3>
+<div class="box-analogy">
+  <span class="tag">Analogia: zamiast jednej ślepej wskazówki pytamy naraz 4 świadków</span>
+  Skoro jedna reguła H2 kłamie, to może sprawdźmy kilka niezależnych wskazówek naraz? Möser i Narayanan (2022) zebrali 26 takich sygnałów portfelowych. W naszej implementacji <b>H3</b> każde wyjście transakcji 2-wyjściowej zbiera głosy z <b>4 wskazówek</b>: (1) czy adres jest świeży (jak w H2), (2) <b>zgodność typu adresu z wejściem</b> (np. jeśli nadawca płaci z nowoczesnego <code>bc1q</code>, odbiorca ma stary <code>1...</code>, a drugie wyjście też jest <code>bc1q</code> — to pewnie reszta nadawcy!), (3) <b>okrągła kwota płatności</b> (nikt nie płaci za zakupy dokładnie <code>0,03184721 BTC</code> — równe <code>0,05 BTC</code> to płatność, a „krzywe ogonki” to reszta!), (4) <b>optimal change</b> (reszta musi być mniejsza od najmniejszego użytego banknotu, inaczej nie musiałbyś go w ogóle wyciągać z portfela!). W naszej ablacji z Etapu 2 głosowanie <code>≥ 2 głosów</code> (z blokadą konfliktów) było znacznie lepsze niż H2, ale <b>wciąż myliło się w 1,23% przypadków</b> i rozdmuchało największy klaster <b>2,8×</b> (z 40 tys. do 111 923 adresów). <b>Status: punkt odniesienia (baseline) — w produkcji zastąpiona dokładniejszą H4!</b>
+</div>
+
+<h3>H4 — Model zespołowy reszty (Random Forest + cannot-link; Möser &amp; Narayanan 2022)</h3>
+<p>Zamiast sztywnego liczenia głosów na palcach jak w H3, Möser i Narayanan (2022) zaproponowali, żeby wrzucić wszystkie cechy do algorytmu uczenia maszynowego — <b>Lasu Losowego (Random Forest)</b>. Najgenialniejszy pomysł w tej pracy to sposób uczenia bez ręcznego etykietowania (<i>self-supervised on-chain ground truth</i>): jeśli w transakcji z 2 wyjściami jedno z nich zostanie później wspólnie wydane z nadawcą w H1, to wiemy z samego łańcucha na 100%, że właśnie to wyjście było resztą! Nasz model H4 (25 cech) w bezwyciekowym teście Etapu 3 (uczony wyłącznie na Tygodniu 1, testowany na osobnym Tygodniu 2) osiągnął <b>ROC-AUC = 0,9888</b>. A my każemy mu łączyć adresy <b>TYLKO gdy ma ≥ 99% pewności</b> (precyzja <b>99,97%</b>, <b>FPR = 0,0083%</b> — ok. 150× mniej błędów niż H3!) i zawsze chronimy go bezpiecznikiem <b>cannot-link</b> („nigdy nie sklejaj dwóch różnych giełd!”). <b>Status: zweryfikowana metoda badania reszty i nasze narzędzie do wyznaczenia fizycznego przejścia perkolacyjnego!</b></p>
+
+<h3>H5 — Łańcuch obierania (Peel Chain; Kappos i in. 2022 — „How to Peel a Million”)</h3>
+<div class="box-analogy">
+  <span class="tag">Analogia: obieranie cebuli albo rozmienianie stówki w 50 kolejnych sklepach</span>
+  Wyobraź sobie, że masz jeden gruby banknot 10 BTC. W pierwszym sklepie płacisz 0,2 BTC i dostajesz 9,8 BTC reszty; godzinę później z tej reszty płacisz 0,5 BTC i zostaje 9,3 BTC; potem znów płacisz małą kwotę i zostaje 8,9 BTC — jak <b>obieranie cebuli warstwa po warstwie</b> (stąd nazwa <i>peel chain</i>!). Kappos i in. (2022) wykorzystali fakt, że konkretny program portfelowy zostawia przy każdym takim kroku stały „odcisk palca” (ten sam typ adresu, stała pozycja wyjścia reszty). Na danych Chainalysis ich metoda osiągnęła fenomenalnie niski błąd (<b>FDR = 0,02%</b> vs 12,7% dla starszych metod), a ich klasyfikator jakości klastrów miał <b>89,2% dokładności</b>. <b>Dlaczego więc H5 nie jest naszym głównym silnikiem dla giełd?</b> Ponieważ długie łańcuchy obierania są typowe dla prywatnych użytkowników, serwisów płatniczych albo wypłat z jednego UTXO, natomiast <b>giełdy kryptowalut działają zupełnie inaczej</b>: robią wielkie zbiorcze konsolidacje (dziesiątki wejść naraz → łapie je <b>H1</b>) oraz wypłaty <i>batchowe</i> (setki wyjść naraz) i zamiatania ze skrzynek (łapie je <b>H7</b>). <b>Status: opisana w literaturze, opcjonalna dla portfeli użytkowników/walidacji, świadomie nieużywana do łączenia głównych portfeli giełd.</b>
+</div>
+
+<h3>H7 — Adresy depozytowe i zamiatanie (Deposit Sweeps; Victor 2020)</h3>
+<p>Gdy wpłacasz Bitcoiny na giełdę (np. Kraken albo Bybit), giełda daje Ci osobisty adres wpłat („skrzynkę pocztową”). Ta skrzynka często nie uczestniczy w zbiorczych wypłatach, więc samo H1 jej nie złapie. Ale co jakiś czas giełda włącza „odkurzacz” (<i>sweep</i>): robi prosty przelew z jednym wyjściem, który zgarnia <b>całość</b> ze skrzynki do głównego, <b>gorącego portfela giełdy</b>. Idea pochodzi z pracy Victora (2020) dla Ethereum — my przenieśliśmy ją na Bitcoina i rozwiązaliśmy problem jej walidacji testem <b>w przód w czasie</b>: adresy depozytowe wykryte w Tygodniu 1 obserwowaliśmy w Tygodniu 2. Na <b>4 643</b> powtórnych zamiatań aż <b>4 637 (99,87%)</b> trafiło dokładnie do tej samej giełdy! <b>Status: aktywnie używana w produkcji razem z H1 + H6!</b></p>
+
+<table>
+  <tr><th>Kod</th><th>Nazwa i źródło naukowe</th><th>Prosta zasada</th><th>Co wyszło u nas?</th><th>W produkcji?</th></tr>
+  <tr><td><b>H1</b></td><td>Wspólne wejścia (Meiklejohn 2013)</td><td>Wspólne wejścia 1 tx = 1 właściciel</td><td>97,6% recall (100% BTC), 100% precyzji</td><td><b>TAK (baza)</b></td></tr>
+  <tr><td><b>H2</b></td><td>Jednorazowa reszta (Meiklejohn 2013)</td><td>Świeży adres w 2-wyj. tx = reszta</td><td>Kolaps: superklaster 473k, 7 giełd, recall 0%</td><td><b>NIE (błędna)</b></td></tr>
+  <tr><td><b>H3</b></td><td>Głosowanie wzorców (Möser 2022)</td><td>≥2 z 4 cech (typ, okrągła, opt., świeży)</td><td>FPR 1,23%, max klaster urósł 2,8× (112k)</td><td>Baseline</td></tr>
+  <tr><td><b>H4</b></td><td>Las Losowy reszty (Möser 2022)</td><td>Self-supervised RF, próg p≥0,99 + cannot-link</td><td>OOT AUC 0,9888, prec 99,97%, FPR 0,008%</td><td><b>TAK (test/perkolacja)</b></td></tr>
+  <tr><td><b>H5</b></td><td>Peel chain (Kappos 2022)</td><td>Śledzenie „obierania” reszty krok po kroku</td><td>Świetne dla użytkowników, słabe dla batchy giełd</td><td>Opcjonalna (nie giełdy)</td></tr>
+  <tr><td><b>H6</b></td><td>Filtr CoinJoin (Kappos 2022; Schnoering 2023)</td><td>Wytnij mixy (≥3 równe wyj. i ≥3 różne wej.)</td><td>Wycięto 5 355 tx (0,075%) przed H1, 0 blokad batchy</td><td><b>TAK (zawsze przed H1)</b></td></tr>
+  <tr><td><b>H7</b></td><td>Zamiatanie depozytów (Victor 2020)</td><td>1-wyj. sweep ze skrzynki → gorący portfel</td><td>+24 tys. adresów, 99,87% spójności Tydz. 1→2</td><td><b>TAK (dopełnienie H1)</b></td></tr>
+</table>
 
 <div class="box-say">
-  <span class="tag">Bonus: „Ślepy detektyw” (klasyfikator behawioralny bez żadnych nazw)</span>
-  Zrobiliśmy też eksperyment z literatury (Ranshous / Toyoda / Lin): czy można rozpoznać giełdę wyłącznie po jej <b>zachowaniu</b>, bez żadnego ziarna? Policzyśmy dla klastrów 29 cech (czy działają 24/7, ile robią konsolidacji, ile wypłat zbiorczych, czy mają równowagę wpłat i wypłat, czy nie są kopalnią górniczą). Model osiągnął <b>ROC-AUC = 0,931</b> i <b>F1 = 0,724</b> (dokładnie w przedziale 60–80% z literatury naukowej!). Najlepsze przyszło potem: w Etapie 3, gdy dodaliśmy oficjalne listy Proof of Reserves, okazało się, że nasz „ślepy” model z Etapu 2 sam odgadł m.in. portfele giełd <b>Gate.io</b> i <b>Bitget</b>!
+  <span class="tag">Bonus bez ziaren: „Ślepy detektyw” ML (Ranshous 2017, Toyoda 2019, Lin 2019)</span>
+  Oprócz H1–H7 sprawdziliśmy osobny nurt z literatury: czy da się rozpoznać giełdę <b>bez żadnych nazw</b>, tylko po jej 29 cechach zachowania (rytm 24/7, konsolidacje, wypłaty batchowe, równowaga wpłat i wypłat, brak nagród coinbase jak u górników)? W Etapie 2 model osiągnął <b>ROC-AUC = 0,931</b> i <b>F1 = 0,724</b> (w przedziale 60–80% z literatury). A w Etapie 3 dostaliśmy najlepszy dowód poza próbą: dwa duże nieoznaczone klastry wykryte „w ciemno” okazały się prawdziwymi giełdami Top-10 — <b>Gate.io</b> i <b>Bitget</b>!
 </div>
+
+<h2><span class="num">4B</span> Jakie prace naukowe czytamy i co z której wzięliśmy?</h2>
+
+<p>Żebyś na seminarium mógł swobodnie rzucać nazwiskami i dokładnie wiedzieć, po co cytujemy każdą pracę, poniżej masz całą naszą bibliografię podzieloną na 3 krótkie półki:</p>
+
+<table class="allow-break">
+  <tr><th>Półka / Praca naukowa</th><th>Co dokładnie odkryli autorzy?</th><th>Jak wykorzystujemy to u nas?</th></tr>
+  <tr>
+    <td><b>1. Meiklejohn i in. (2013)</b><br><i>„A Fistful of Bitcoins”</i> (ACM IMC)</td>
+    <td>Pionierska praca o de-anonimizacji BTC: wprowadzili H1 i H2, zrobili 344 własne przelewy testowe do giełd i jako pierwsi ostrzegli przed kolapsem superklastra (1,6 mln kluczy).</td>
+    <td>Bierzemy <b>H1</b> jako rdzeń i empirycznie replikujemy katastrofę <b>H2</b> w 2026 r. (473 tys. adresów), pokazując jak zmienił się Bitcoin od 2013 r.</td>
+  </tr>
+  <tr>
+    <td><b>2. Kappos i in. (2022)</b><br><i>„How to Peel a Million”</i> (USENIX Security)</td>
+    <td>Walidacja klastrów H1 na zbiorze Chainalysis (60 TP vs 60 FP): udowodnili, że fałszywe klastry to niemal wyłącznie <b>CoinJoin</b>; stworzyli <b>H5</b> (peel chain, FDR 0,02%).</td>
+    <td>Wprowadzamy filtr CoinJoin (<b>H6</b>) przed H1 i uzasadniamy, dlaczego H5 zostawiamy dla portfeli użytkowników, a nie gorących portfeli giełd.</td>
+  </tr>
+  <tr>
+    <td><b>3. Möser &amp; Narayanan (2022)</b><br><i>„Resurrecting Address Clustering in Bitcoin”</i> (FC)</td>
+    <td>26 heurystyk reszty (<b>H3</b>), samonadzorowany Random Forest (<b>H4</b>, AUC 0,9986), próg p &gt; 0,99 + <b>cannot-link</b>; ostrzeżenie o superklastrze 223,9 mln adresów.</td>
+    <td>Wdrażamy pełną ablację H3 vs H4 na danych 2026 (OOT AUC 0,9888, prec 99,97%) i budujemy na H4 fizyczną krzywą przejścia perkolacyjnego!</td>
+  </tr>
+  <tr>
+    <td><b>4. Harrigan &amp; Fretter (2016)</b><br><i>„The Unreasonable Effectiveness of Address Clustering”</i></td>
+    <td>Wyjaśnili, dlaczego sama H1 łączy &gt;69% adresów i dlaczego w sieciach ze skrajnymi hubami pojedyncza błędna krawędź błyskawicznie skleja cały graf.</td>
+    <td>Teoretyczne podparcie naszej analizy okien czasowych (<i>burn-in</i>) i ryzyka błędnych połączeń przy wielkich hubach giełdowych.</td>
+  </tr>
+  <tr>
+    <td><b>5. Victor (2020)</b><br><i>„Address Clustering Heuristics for Ethereum”</i> (FC)</td>
+    <td>Zaproponował heurystykę adresów depozytowych (zamiatanie wpłat klientów do jednego gorącego portfela giełdy).</td>
+    <td>Adaptujemy ją na Bitcoina jako <b>H7</b> i dodajemy własną walidację w przód w czasie (99,87% spójności Tydz. 1 → Tydz. 2).</td>
+  </tr>
+  <tr>
+    <td><b>6. Schnoering &amp; Vazirgiannis (2023 / Sci. Data 2025)</b><br><i>BitcoinTemporalGraph</i></td>
+    <td>Uporządkowane reguły wykrywania CoinJoin (Whirlpool, Wasabi 1/2, JoinMarket) oraz otwarty standard budowy czasowych grafów BTC.</td>
+    <td>Doprecyzowujemy reguły <b>H6</b> (z wymogiem ≥3 unikalnych adresów wejściowych, żeby nie wycinać wypłat batchowych giełd).</td>
+  </tr>
+  <tr>
+    <td><b>7. Ranshous (2017), Jourdan (2018), Toyoda (2019), Lin (2019)</b></td>
+    <td>Klasyfikacja typów podmiotów (giełdy, górnicy, kasyna) po samych cechach behawioralnych klastra bez list adresów (60–85% skuteczności).</td>
+    <td>Inspiracja dla naszego 29-cechowego klasyfikatora ML z Etapu 2 (AUC 0,931, F1 0,724), który ślepo wykrył Gate.io i Bitget.</td>
+  </tr>
+  <tr>
+    <td><b>8. Fizyka i ekonofizyka:</b><br>Stauffer &amp; Aharony (1994); Clauset, Shalizi &amp; Newman (2009); Granger (1969); Benjamini &amp; Hochberg (1995); Schreiber (2000, PRL); Marschinski &amp; Kantz (2002, EPJB)</td>
+    <td>Narzędzia fizyki statystycznej i teorii informacji: przejście fazowe perkolacji i podatność χ(p), estymacja MLE wykładnika potęgowego α, przyczynowość Grangera z korekcją FDR oraz nieliniowa <b>efektywna Transfer Entropy</b> z surogatami na rynkach finansowych.</td>
+    <td>Dostarczają całego aparatu fizycznego Etapu 3 (krzywa perkolacji H4, skalowanie α: 2,79→2,52, 72-testowy BH-FDR Grangera oraz Transfer Entropy w bitach z 300 surogatami!).</td>
+  </tr>
+</table>
 
 <h2><span class="num">5</span> Jak liczymy przepływy giełdowe i skąd wiemy, że nie kłamiemy?</h2>
 
@@ -513,11 +589,14 @@ Firmy analityczne jak <b>Glassnode</b> czy <b>CryptoQuant</b> sprzedają gotowe 
   <div class="gitem"><b>Satoshi (<code>int64</code>):</b> „grosz” Bitcoina (1 BTC = 100 milionów satoshi). Liczymy w całkowitych satoshi, żeby komputer nigdy nie gubił końcówek przy zaokrągleniach.</div>
   <div class="gitem"><b>Graf dwudzielny (bipartite):</b> sieć z dwoma typami kropek (adresy i transakcje) — wierna budowie Bitcoina, ponad 3× mniejsza od starej projekcji <i>adres → adres</i> (do 258× mniejsza dla wielkich transakcji).</div>
   <div class="gitem"><b>Ziarna (seeds) i Proof of Reserves (PoR):</b> garstka pewnych adresów giełd z darmowych, publicznych list rezerw (GraphSense, Bitfinex, DefiLlama 56 giełd — 0 zł).</div>
-  <div class="gitem"><b>H1 (Common-Input-Ownership / wspólne wejścia):</b> jeśli jedna transakcja wydaje z 5 adresów naraz, to jeden właściciel miał do nich wszystkie klucze → sklejamy je w jeden <b>klaster</b>.</div>
-  <div class="gitem"><b>CoinJoin:</b> specjalna transakcja prywatnościowa, gdzie obcy ludzie specjalnie robią wspólną zrzutkę z równymi wyjściami — wyrzucamy te 0,075% transakcji przed H1, żeby nie sklejać obcych osób.</div>
-  <div class="gitem"><b>H2 vs H4 (heurystyka reszty):</b> rozpoznawanie, które wyjście transakcji to reszta wracająca do nadawcy. Prosta H2 (2013) skleja pół sieci w superklaster; nasz Las Losowy H4 (2022) z progiem <code>p ≥ 0,99</code> ma 99,97% precyzji.</div>
-  <div class="gitem"><b>Cannot-link (blokada konfliktów):</b> bezpiecznik przy łączeniu klastrów — zakaz sklejania dwóch grup, które mają już przypisane dwie różne nazwy giełd.</div>
-  <div class="gitem"><b>H7 (adres depozytowy / sweep):</b> osobista „skrzynka wpłat” klienta na giełdzie, którą giełda regularnie zamiata (<i>sweep</i>) jednym ruchem do swojego gorącego portfela (u nas 99,87% spójności w kolejnym tygodniu).</div>
+  <div class="gitem"><b>H1 (Common-Input-Ownership / wspólne wejścia; Meiklejohn 2013):</b> jeśli jedna transakcja wydaje z 5 adresów naraz, to jeden właściciel miał do nich wszystkie klucze → sklejamy je w jeden <b>klaster</b>.</div>
+  <div class="gitem"><b>H2 (One-Time Change; Meiklejohn 2013):</b> stara prosta reguła „świeży adres = reszta” — dziś masowo myli się i skleja pół sieci w superklaster (u nas 473 tys. adresów, 7 giełd, recall 0%).</div>
+  <div class="gitem"><b>H3 (Threshold Vote / wzorce portfela; Möser &amp; Narayanan 2022):</b> głosowanie wielu wskazówek reszty (typ skryptu, okrągła kwota, <i>optimal change</i>, świeżość) — lepsze niż H2, ale u nas nadal FPR 1,23% i wzrost klastra 2,8×.</div>
+  <div class="gitem"><b>H4 (Random Forest + cannot-link; Möser &amp; Narayanan 2022):</b> samonadzorowany Las Losowy reszty uczony z samego łańcucha — z progiem <code>p ≥ 0,99</code> osiąga 99,97% precyzji (FPR 0,008%) i służy do badania perkolacji.</div>
+  <div class="gitem"><b>H5 (Peel Chain; Kappos i in. 2022):</b> „obieranie cebuli” — śledzenie długiego łańcucha kolejnych płatności z resztą zostawiających odcisk palca portfela (FDR 0,02%); świetne dla użytkowników, ale giełdy robią batch/konsolidacje zamiast peel chainów.</div>
+  <div class="gitem"><b>H6 (Filtr CoinJoin; Kappos 2022; Schnoering 2023):</b> wykrywanie i wycinanie specjalnych transakcji prywatnościowych (Whirlpool, Wasabi, ≥3 równe wyjścia i ≥3 różne wejścia) przed H1 (0,075% tx), żeby nie sklejać obcych ludzi.</div>
+  <div class="gitem"><b>Cannot-link (blokada konfliktów; Möser &amp; Narayanan 2022):</b> bezpiecznik przy łączeniu klastrów — zakaz sklejania dwóch grup, które mają już przypisane dwie różne nazwy giełd.</div>
+  <div class="gitem"><b>H7 (Deposit Sweep; Victor 2020):</b> osobista „skrzynka wpłat” klienta na giełdzie, którą giełda regularnie zamiata (<i>sweep</i>) jednym ruchem do swojego gorącego portfela (u nas 99,87% spójności w kolejnym tygodniu).</div>
   <div class="gitem"><b>Burn-in (okno rozbiegowe):</b> zapas wcześniejszych dni (u nas 2 000 bloków ≈ 14 dni) wczytywany przed startem badanego okresu, żeby klastry giełd były już w pełni sklejone od pierwszego dnia.</div>
   <div class="gitem"><b>Przejście fazowe perkolacji i podatność χ(p):</b> zjawisko z fizyki statystycznej — gwałtowne pojawienie się gigantycznego superklastra poniżej krytycznego progu pewności (zapowiadane ostrym szczytem podatności χ = 5 271 przy p = 0,85).</div>
   <div class="gitem"><b>Równanie ciągłości ΔS = J<sub>in</sub> − J<sub>out</sub>:</b> fizyczny bilans strumienia na granicy podukładu; tłumaczy, dlaczego trzeba znać zarówno gorące, jak i chłodne portfele jednej giełdy (inaczej przelewy wewnętrzne psują Netflow).</div>
